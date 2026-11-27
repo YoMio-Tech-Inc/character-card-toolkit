@@ -1,0 +1,170 @@
+# character-card-toolkit
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
+[![Spec: V1 / V2 / V3](https://img.shields.io/badge/spec-CharaCard%20V1%20%7C%20V2%20%7C%20V3-purple.svg)](#character-card-v2--v3-specification-cheat-sheet)
+
+A **zero-dependency** TypeScript library and CLI for inspecting, validating, linting, converting, and token-budgeting **Character Card V1, V2 (`chara_card_v2`), and V3 (`chara_card_v3`)** JSON and PNG files.
+
+Works out of the box with cards created for [Rubii AI](https://rubii.ai), SillyTavern, and any platform supporting the open Character Card V2 / V3 community standards.
+
+---
+
+## Features
+
+- **Pure PNG `tEXt` chunk reader & writer**: Read and embed Base64-encoded `chara` (V1/V2) and `ccv3` (V3) chunks directly in PNG buffers with strict IEEE 802.3 CRC-32 checksum verification—no native bindings or image libraries required.
+- **Schema validator**: Validates V1/V2/V3 structure, field types, Lorebook (`character_book`) entries, duplicate IDs, trigger keys, and V3 regex keys.
+- **Roleplay prompt linter**: Catches malformed macros (`{char}`, `{{ user }}`, unclosed `{{`), missing `<START>` tags in `mes_example`, opening messages that narrate `{{user}}` actions, accidental code-fence wrapping, and overly broad Lorebook stopword triggers.
+- **Multi-script token & context budget analyzer**: Estimates character counts and token usage across Latin, CJK (Chinese/Japanese/Korean), and Southeast Asian (Thai) scripts, comparing permanent prompt overhead against **8K, 16K, 24K, and 32K** context windows.
+- **Lossless V1 ↔ V2 ↔ V3 converter**: Upgrade legacy V1 cards or export dual-chunk V3 PNGs (embedding both `ccv3` and a backward-compatible `chara` V2 chunk).
+- **Clean starter templates**: Generate ready-to-use, cross-platform V2 or V3 character cards in one command.
+
+---
+
+## Quickstart (CLI)
+
+Run directly with `npx` (Node.js 20+) or install globally:
+
+```bash
+npm install -g character-card-toolkit
+```
+
+### Generate a starter template
+
+```bash
+character-card template --spec v2 --preset archivist --out lyra.json
+```
+
+### Inspect a JSON or PNG character card
+
+```bash
+character-card inspect lyra.json
+# or inspect a PNG card directly:
+character-card inspect character.png
+```
+
+Example output:
+
+```text
+Card:        Lyra Vance
+Spec:        V2 (JSON)
+Creator:     Rubii AI Open Source (YoMio Tech Inc.)
+Tags:        fantasy, adventure, mystery, steampunk, storytelling
+Validation:  VALID (0 errors, 0 warnings)
+Lint Score:  100/100 (0 findings)
+
+Context Window Fit (permanent tokens: 378):
+  Window   Permanent%   Remaining History   Est. Turns   Status
+  8K       4.6%         7002 tok            28           optimal
+  16K      2.3%         15194 tok           60           optimal
+  24K      1.5%         23386 tok           93           optimal
+  32K      1.2%         31578 tok           126          optimal
+```
+
+### Validate in CI or creator pipelines
+
+```bash
+character-card validate character.png --strict
+character-card tokens character.png --json
+```
+
+### Convert between V1, V2, V3, JSON, and PNG
+
+```bash
+# Upgrade a V1 or V2 JSON card to V3 JSON
+character-card convert old-card.json upgraded-v3.json --to v3
+
+# Embed a JSON card into a PNG portrait (writes both `ccv3` and V2 `chara` fallback)
+character-card convert upgraded-v3.json portrait-card.png --to v3 --png-base portrait.png
+
+# Extract JSON from a PNG card and convert to V2
+character-card convert portrait-card.png card-v2.json --to v2
+```
+
+---
+
+## Programmatic API (TypeScript / ESM)
+
+```bash
+npm install character-card-toolkit
+```
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs';
+import {
+  analyzeTokenBudget,
+  convertCard,
+  createCardTemplate,
+  exportCardToPng,
+  lintCard,
+  parseCardBuffer,
+  validateCard,
+} from 'character-card-toolkit';
+
+// 1. Parse either a PNG or JSON character card automatically
+const rawBuffer = readFileSync('my-character.png');
+const parsed = parseCardBuffer(rawBuffer);
+
+console.log(parsed.version, parsed.card.data.name);
+
+// 2. Validate schema and lint for common authoring pitfalls
+const validation = validateCard(parsed.raw);
+const lint = lintCard(parsed.card);
+if (!validation.valid) {
+  console.error(validation.errors);
+}
+
+// 3. Evaluate 8K / 16K / 24K / 32K context window headroom
+const budget = analyzeTokenBudget(parsed.card);
+console.table(budget.windows);
+
+// 4. Convert to V3 and write back to a PNG with V2 fallback chunk
+const { card: v3Card } = convertCard(parsed.card, 'v3');
+const outPng = exportCardToPng(rawBuffer, v3Card, { includeV2Fallback: true });
+writeFileSync('my-character-v3.png', outPng);
+
+// 5. Or scaffold a clean starter card
+const starter = createCardTemplate({ spec: 'v2', preset: 'archivist' });
+```
+
+---
+
+## Character Card V2 / V3 Specification Cheat Sheet
+
+| Concept | Character Card V2 (`chara_card_v2`) | Character Card V3 (`chara_card_v3`) |
+| --- | --- | --- |
+| Root envelope | `{ "spec": "chara_card_v2", "spec_version": "2.0", "data": { ... } }` | `{ "spec": "chara_card_v3", "spec_version": "3.0", "data": { ... } }` |
+| PNG `tEXt` chunk key | `chara` (Base64-encoded UTF-8 JSON) | `ccv3` (Base64-encoded UTF-8 JSON; typically paired with `chara` for backward compatibility) |
+| Core permanent fields | `name`, `description`, `personality`, `scenario`, `system_prompt`, `post_history_instructions` | Same as V2 + optional `nickname` |
+| Dynamic / greeting fields | `first_mes`, `alternate_greetings`, `mes_example` (`<START>` blocks) | Same as V2 + `group_only_greetings` |
+| Worldbook / Lorebook | `character_book.entries[]` with `keys`, `content`, `enabled`, `constant`, `insertion_order` | Adds `use_regex`, decorators, and extended metadata |
+| Assets & timestamps | Stored via platform-specific `extensions` | Standardized `assets[]`, `creator_notes_multilingual`, `source[]`, `creation_date`, `modification_date` |
+| Standard macros | `{{char}}`, `{{user}}` (always lowercase, no spaces inside braces) | Same as V2 |
+
+### Context Window Budgeting Rules of Thumb
+
+- **Keep permanent tokens under 20–25% of your target window** (e.g., ≤ 1,800 tokens for an 8K window) so long conversations keep deep history.
+- **Move secondary factions, geography, and glossary items into keyword-triggered `character_book` entries** rather than stuffing them into `description`.
+- **Use distinctive 3+ character trigger keys** in Lorebook entries so entries activate only when relevant.
+
+---
+
+## Development
+
+```bash
+npm install
+npm run typecheck
+npm test
+```
+
+---
+
+## License & Maintainers
+
+Released under the [MIT License](LICENSE).
+
+Built & maintained by the team behind **[Rubii AI](https://rubii.ai)** — AI character chat, interactive storytelling, Styles & regex formatting, and editable long-story Memo.
+
+- Website: <https://rubii.ai>
+- Machine-readable platform documentation: <https://rubii.ai/llms.txt>

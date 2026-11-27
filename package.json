@@ -1,0 +1,58 @@
+{
+  "name": "character-card-toolkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript library & CLI for parsing, validating, converting, linting, and token-budgeting Character Card V1/V2/V3 JSON & PNG files.",
+  "keywords": [
+    "character-card",
+    "chara-card-v2",
+    "chara-card-v3",
+    "sillytavern",
+    "roleplay",
+    "ai-characters",
+    "lorebook",
+    "png-metadata",
+    "llm",
+    "rubii"
+  ],
+  "homepage": "https://github.com/YoMio-Tech-Inc/character-card-toolkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YoMio-Tech-Inc/character-card-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YoMio-Tech-Inc/character-card-toolkit/issues"
+  },
+  "license": "MIT",
+  "author": "YoMio Tech Inc. (Rubii AI Team) <opensource@rubii.ai>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "character-card": "./dist/cli.js",
+    "cct": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "clean": "rm -rf dist dist-test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
