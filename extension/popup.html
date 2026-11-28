@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Card &amp; Story Toolkit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup-body">
+    <header class="popup-header">
+      <div class="brand-lockup">
+        <img src="icons/icon-48.png" alt="Character Card Toolkit" />
+        <div>
+          <div class="brand-title">Character Card Toolkit</div>
+          <div class="brand-sub" data-i18n="popupSubtitle">Offline V1 / V2 / V3 PNG &amp; JSON Studio</div>
+        </div>
+      </div>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh_TW">繁中</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </header>
+
+    <div>
+      <span class="pill pill-cyan" data-i18n="badgeOffline">100% Local · 0 Permissions</span>
+    </div>
+
+    <section id="dropzone" class="dropzone" tabindex="0" role="button">
+      <div class="dropzone-title" data-i18n="dropTitle">Drop Character Card PNG or JSON</div>
+      <div class="dropzone-hint" data-i18n="dropHint">
+        Reads local V1/V2/V3 PNG (chara / ccv3) &amp; JSON files — never leaves your browser
+      </div>
+      <div class="dropzone-actions">
+        <button id="btnPickFile" type="button" class="btn btn-primary btn-sm" data-i18n="btnPickFile">
+          Choose File
+        </button>
+        <button id="btnLoadDemo" type="button" class="btn btn-sm" data-i18n="btnLoadDemo">
+          Load Starter Card
+        </button>
+      </div>
+      <input id="fileInput" class="hidden-input" type="file" accept=".png,.json,image/png,application/json" />
+    </section>
+
+    <section id="summaryCard" class="summary-card">
+      <div class="summary-top">
+        <img id="popupPortrait" class="portrait-thumb" alt="Card cover" />
+        <div class="summary-meta">
+          <div id="popupName" class="summary-name">Lyra Vance</div>
+          <div class="summary-badges">
+            <span id="popupSpec" class="pill">V2 · JSON</span>
+            <span id="popupValid" class="pill pill-ok">VALID</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="statLintScore">Lint Score</div>
+          <div id="popupLint" class="kpi-val">100/100</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="statPermTokens">Permanent Tokens</div>
+          <div id="popupTokens" class="kpi-val">378</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="statContext24k">24K Context Share</div>
+          <div id="popup24k" class="kpi-val">1.5%</div>
+        </div>
+      </div>
+
+      <div class="bar-track">
+        <div id="popup24kBar" class="bar-fill ok" style="width: 6%"></div>
+      </div>
+
+      <div class="dropzone-actions">
+        <a id="btnOpenWorkspace" href="workspace.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex: 1" data-i18n="btnOpenWorkspace">
+          Open Full Workspace
+        </a>
+        <button id="btnQuickV2" type="button" class="btn btn-sm" data-i18n="btnExportV2Json">Export V2 JSON</button>
+        <button id="btnQuickPng" type="button" class="btn btn-sm" data-i18n="btnExportPng">Export PNG (CRC-32)</button>
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <a class="quick-tile" href="workspace.html#lorebook" target="_blank" rel="noopener noreferrer" data-i18n="tabLorebook">Lorebook</a>
+      <a class="quick-tile" href="workspace.html#tokens" target="_blank" rel="noopener noreferrer" data-i18n="tabTokens">Token Budget</a>
+      <a class="quick-tile" href="workspace.html#sandbox" target="_blank" rel="noopener noreferrer" data-i18n="tabSandbox">Styles &amp; Regex</a>
+    </section>
+
+    <footer class="popup-footer">
+      <div class="rubii-links">
+        <a
+          class="btn btn-accent btn-sm"
+          href="https://rubii.ai/tools/character-card-converter?utm_source=chrome_web_store&utm_medium=extension"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="btnOpenRubiiConverter"
+        >
+          Open in Rubii AI Web Converter
+        </a>
+        <a
+          class="btn btn-sm"
+          href="https://rubii.ai/?utm_source=chrome_web_store&utm_medium=extension"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="btnTryRubii"
+        >
+          Try on Rubii AI
+        </a>
+      </div>
+      <div class="privacy-line" data-i18n="footerNotice">
+        MIT Open Source · 100% Local Offline Processing · Zero Servers · Zero Tracking
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/extension/src/popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "rootDir": "..",
+    "outDir": "dist/js",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "../src/index.ts",
+    "../src/types.ts",
+    "../src/png.ts",
+    "../src/parser.ts",
+    "../src/tokens.ts",
+    "../src/validator.ts",
+    "../src/templates.ts",
+    "../src/sandbox.ts"
+  ]
+}

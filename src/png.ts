@@ -1,9 +1,20 @@
 /**
- * Zero-dependency PNG `tEXt` chunk reader and writer for Character Card V2 (`chara`)
- * and V3 (`ccv3`) metadata payloads.
+ * Zero-dependency, browser- and Node.js-compatible PNG `tEXt` chunk reader and writer
+ * for Character Card V2 (`chara`) and V3 (`ccv3`) metadata payloads.
  */
 
 const PNG_SIGNATURE = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const TEXT_ENCODER = new TextEncoder();
+const TEXT_DECODER = new TextDecoder('utf-8');
+const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+const BASE64_LOOKUP = (() => {
+  const table = new Int16Array(128).fill(-1);
+  for (let i = 0; i < BASE64_ALPHABET.length; i++) {
+    table[BASE64_ALPHABET.charCodeAt(i)] = i;
+  }
+  return table;
+})();
 
 export interface PngChunk {
   type: string;
@@ -15,6 +26,86 @@ export interface PngCardPayloads {
   chara?: string;
   /** Decoded JSON string from `ccv3` tEXt chunk (V3). */
   ccv3?: string;
+}
+
+function bytesToLatin1(bytes: Uint8Array): string {
+  const parts: string[] = [];
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const slice = bytes.subarray(i, i + chunkSize);
+    parts.push(String.fromCharCode(...slice));
+  }
+  return parts.join('');
+}
+
+function latin1ToBytes(str: string): Uint8Array {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) {
+    out[i] = str.charCodeAt(i) & 0xff;
+  }
+  return out;
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let out = '';
+  const len = bytes.length;
+  for (let i = 0; i < len; i += 3) {
+    const b0 = bytes[i]!;
+    const hasB1 = i + 1 < len;
+    const hasB2 = i + 2 < len;
+    const b1 = hasB1 ? bytes[i + 1]! : 0;
+    const b2 = hasB2 ? bytes[i + 2]! : 0;
+    const triplet = (b0 << 16) | (b1 << 8) | b2;
+    out += BASE64_ALPHABET[(triplet >>> 18) & 0x3f]!;
+    out += BASE64_ALPHABET[(triplet >>> 12) & 0x3f]!;
+    out += hasB1 ? BASE64_ALPHABET[(triplet >>> 6) & 0x3f]! : '=';
+    out += hasB2 ? BASE64_ALPHABET[triplet & 0x3f]! : '=';
+  }
+  return out;
+}
+
+function base64ToBytes(input: string): Uint8Array {
+  const cleaned = input.replace(/[\r\n\t\s]+/g, '');
+  if (cleaned.length === 0) return new Uint8Array(0);
+
+  let padding = 0;
+  if (cleaned.endsWith('==')) padding = 2;
+  else if (cleaned.endsWith('=')) padding = 1;
+
+  const byteLen = Math.floor((cleaned.length * 3) / 4) - padding;
+  const out = new Uint8Array(Math.max(0, byteLen));
+  let outIdx = 0;
+
+  for (let i = 0; i < cleaned.length; i += 4) {
+    const c0 = cleaned.charCodeAt(i);
+    const c1 = i + 1 < cleaned.length ? cleaned.charCodeAt(i + 1) : 61;
+    const c2 = i + 2 < cleaned.length ? cleaned.charCodeAt(i + 2) : 61;
+    const c3 = i + 3 < cleaned.length ? cleaned.charCodeAt(i + 3) : 61;
+
+    const v0 = c0 < 128 ? BASE64_LOOKUP[c0]! : -1;
+    const v1 = c1 < 128 ? BASE64_LOOKUP[c1]! : -1;
+    const v2 = c2 === 61 ? 0 : c2 < 128 ? BASE64_LOOKUP[c2]! : -1;
+    const v3 = c3 === 61 ? 0 : c3 < 128 ? BASE64_LOOKUP[c3]! : -1;
+
+    if (v0 < 0 || v1 < 0 || v2 < 0 || v3 < 0) {
+      throw new Error('Invalid Base64 data in PNG tEXt payload');
+    }
+
+    const triplet = (v0 << 18) | (v1 << 12) | (v2 << 6) | v3;
+    if (outIdx < out.length) out[outIdx++] = (triplet >>> 16) & 0xff;
+    if (outIdx < out.length && c2 !== 61) out[outIdx++] = (triplet >>> 8) & 0xff;
+    if (outIdx < out.length && c3 !== 61) out[outIdx++] = triplet & 0xff;
+  }
+
+  return out;
+}
+
+function utf8ToBase64(text: string): string {
+  return bytesToBase64(TEXT_ENCODER.encode(text));
+}
+
+function base64ToUtf8(b64: string): string {
+  return TEXT_DECODER.decode(base64ToBytes(b64));
 }
 
 // Precomputed IEEE 802.3 CRC-32 lookup table
@@ -52,7 +143,7 @@ function readUint32BE(buf: Uint8Array, offset: number): number {
     ((buf[offset]! << 24) |
       (buf[offset + 1]! << 16) |
       (buf[offset + 2]! << 8) |
-      buf[offset + 3]!) >>>
+      (buf[offset + 3]!) ) >>>
     0
   );
 }
@@ -78,7 +169,7 @@ export function readPngChunks(buffer: Uint8Array, verifyCrc = false): PngChunk[]
   while (offset + 12 <= buffer.length) {
     const length = readUint32BE(buffer, offset);
     const typeBytes = buffer.subarray(offset + 4, offset + 8);
-    const type = Buffer.from(typeBytes).toString('ascii');
+    const type = bytesToLatin1(typeBytes);
     const dataStart = offset + 8;
     const dataEnd = dataStart + length;
     const crcOffset = dataEnd;
@@ -146,14 +237,14 @@ export function writePngChunks(chunks: readonly PngChunk[]): Uint8Array {
 function parseTextChunk(data: Uint8Array): { keyword: string; text: string } | null {
   const nullIndex = data.indexOf(0);
   if (nullIndex <= 0) return null;
-  const keyword = Buffer.from(data.subarray(0, nullIndex)).toString('latin1');
-  const text = Buffer.from(data.subarray(nullIndex + 1)).toString('latin1');
+  const keyword = bytesToLatin1(data.subarray(0, nullIndex));
+  const text = bytesToLatin1(data.subarray(nullIndex + 1));
   return { keyword, text };
 }
 
 function buildTextChunk(keyword: string, text: string): PngChunk {
-  const kwBytes = Buffer.from(keyword, 'latin1');
-  const textBytes = Buffer.from(text, 'latin1');
+  const kwBytes = latin1ToBytes(keyword);
+  const textBytes = latin1ToBytes(text);
   const data = new Uint8Array(kwBytes.length + 1 + textBytes.length);
   data.set(kwBytes, 0);
   data[kwBytes.length] = 0;
@@ -175,7 +266,7 @@ export function extractCardPayloadsFromPng(buffer: Uint8Array): PngCardPayloads 
     if (!parsed) continue;
     const keyLower = parsed.keyword.toLowerCase();
     if (keyLower === 'chara' || keyLower === 'ccv3') {
-      const decoded = Buffer.from(parsed.text.trim(), 'base64').toString('utf8');
+      const decoded = base64ToUtf8(parsed.text.trim());
       if (keyLower === 'chara') {
         result.chara = decoded;
       } else {
@@ -214,11 +305,11 @@ export function embedCardPayloadsInPng(
   }
 
   if (payloads.charaJson !== undefined) {
-    const b64 = Buffer.from(payloads.charaJson, 'utf8').toString('base64');
+    const b64 = utf8ToBase64(payloads.charaJson);
     filtered.push(buildTextChunk('chara', b64));
   }
   if (payloads.ccv3Json !== undefined) {
-    const b64 = Buffer.from(payloads.ccv3Json, 'utf8').toString('base64');
+    const b64 = utf8ToBase64(payloads.ccv3Json);
     filtered.push(buildTextChunk('ccv3', b64));
   }
 
@@ -231,8 +322,7 @@ export function embedCardPayloadsInPng(
  * when no portrait image is supplied, or for testing).
  */
 export function createMinimalPng(): Uint8Array {
-  // Standard 1x1 RGBA transparent PNG
   const base64Png =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
-  return Uint8Array.from(Buffer.from(base64Png, 'base64'));
+  return base64ToBytes(base64Png);
 }

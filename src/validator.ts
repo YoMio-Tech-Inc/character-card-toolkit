@@ -137,7 +137,7 @@ export function validateCard(rawInput: string | unknown): ValidationReport {
       code: 'EMPTY_FIRST_MES',
       severity: 'warning',
       field: 'data.first_mes',
-      message: 'Opening greeting "first_mes" is empty. Most platforms rely on first_mes to establish voice and scene.',
+      message: 'Opening greeting "first_mes" is empty. Most platforms rely on first_mes to establish tone and scene.',
     });
   }
 

@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card & Story Toolkit — จัดการ PNG V2/V3 & Lorebook"
+  },
+  "extShortName": {
+    "message": "Card Toolkit"
+  },
+  "extDescription": {
+    "message": "ตัวแก้ไข Character Card V1/V2/V3 PNG/JSON ออฟไลน์ 100% จัดการ Lorebook คำนวณโทเค็น 6 ภาษา และพรีวิว Regex อย่างปลอดภัย"
+  },
+  "actionTitle": {
+    "message": "เปิด Character Card & Story Toolkit"
+  },
+  "badgeOffline": {
+    "message": "ออฟไลน์ 100% · ไม่ขอสิทธิ์"
+  },
+  "popupSubtitle": {
+    "message": "สตูดิโอแก้ไข PNG & JSON V1/V2/V3 บนเครื่อง"
+  },
+  "dropTitle": {
+    "message": "ลากวางไฟล์การ์ดตัวละคร PNG หรือ JSON"
+  },
+  "dropHint": {
+    "message": "อ่านไฟล์ V1/V2/V3 PNG (chara / ccv3) และ JSON บนเครื่อง ไม่มีการอัปโหลด"
+  },
+  "btnPickFile": {
+    "message": "เลือกไฟล์"
+  },
+  "btnLoadDemo": {
+    "message": "โหลดการ์ดตัวอย่าง"
+  },
+  "btnOpenWorkspace": {
+    "message": "เปิดหน้าทำงานเต็มจอ"
+  },
+  "btnExportV2Json": {
+    "message": "ส่งออก V2 JSON"
+  },
+  "btnExportV3Json": {
+    "message": "ส่งออก V3 JSON"
+  },
+  "btnExportPng": {
+    "message": "ส่งออก PNG (CRC-32)"
+  },
+  "btnSwapCover": {
+    "message": "เปลี่ยนภาพปก PNG"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "เปิดในตัวแปลงเว็บ Rubii AI"
+  },
+  "btnTryRubii": {
+    "message": "ลองเล่นบน Rubii AI"
+  },
+  "tabEditor": {
+    "message": "ตรวจสอบและแก้ไข"
+  },
+  "tabLorebook": {
+    "message": "Lorebook"
+  },
+  "tabTokens": {
+    "message": "คำนวณโทเค็น"
+  },
+  "tabSandbox": {
+    "message": "สไตล์ & Regex"
+  },
+  "statSpec": {
+    "message": "มาตรฐาน"
+  },
+  "statValidation": {
+    "message": "ผลตรวจสอบ"
+  },
+  "statLintScore": {
+    "message": "คะแนนคุณภาพ"
+  },
+  "statPermTokens": {
+    "message": "โทเค็นถาวร"
+  },
+  "statContext24k": {
+    "message": "สัดส่วนใน 24K"
+  },
+  "statusValid": {
+    "message": "ผ่าน"
+  },
+  "statusErrors": {
+    "message": "ต้องแก้ไข"
+  },
+  "sectionCoreFields": {
+    "message": "ข้อมูลการ์ดตัวละคร"
+  },
+  "sectionDiagnostics": {
+    "message": "การตรวจสอบโครงสร้างและพรอมต์แบบเรียลไทม์"
+  },
+  "lblName": {
+    "message": "ชื่อตัวละคร"
+  },
+  "lblCreator": {
+    "message": "ผู้สร้าง"
+  },
+  "lblVersion": {
+    "message": "เวอร์ชันการ์ด"
+  },
+  "lblTags": {
+    "message": "แท็ก (คั่นด้วยจุลภาค)"
+  },
+  "lblDescription": {
+    "message": "รายละเอียดตัวละคร (ถาวร)"
+  },
+  "lblPersonality": {
+    "message": "บุคลิกภาพ (ถาวร)"
+  },
+  "lblScenario": {
+    "message": "ฉากและสถานการณ์ (ถาวร)"
+  },
+  "lblFirstMes": {
+    "message": "ฉากเปิดเรื่อง (first_mes)"
+  },
+  "lblMesExample": {
+    "message": "ตัวอย่างบทสนทนา (mes_example)"
+  },
+  "lblSystemPrompt": {
+    "message": "System Prompt"
+  },
+  "lblPostHistory": {
+    "message": "คำสั่งท้ายประวัติแชท"
+  },
+  "lblCreatorNotes": {
+    "message": "บันทึกผู้สร้าง"
+  },
+  "lblAltGreetings": {
+    "message": "ฉากเปิดสำรอง (คั่นด้วย ---)"
+  },
+  "lblLorebookMeta": {
+    "message": "ตั้งค่า Worldbook / Lorebook"
+  },
+  "lblBookName": {
+    "message": "ชื่อ Worldbook"
+  },
+  "lblScanDepth": {
+    "message": "ระยะสแกน"
+  },
+  "lblBookBudget": {
+    "message": "งบโทเค็น"
+  },
+  "btnAddEntry": {
+    "message": "+ เพิ่มข้อมูลโลก"
+  },
+  "btnDelete": {
+    "message": "ลบ"
+  },
+  "lblEntryTitle": {
+    "message": "ชื่อหัวข้อ"
+  },
+  "lblEntryKeys": {
+    "message": "คีย์เวิร์ดกระตุ้น (คั่นด้วยจุลภาค)"
+  },
+  "lblEntryContent": {
+    "message": "เนื้อหา Lore"
+  },
+  "lblEntryOrder": {
+    "message": "ลำดับ"
+  },
+  "lblEntryPosition": {
+    "message": "ตำแหน่งแทรก"
+  },
+  "lblEntryEnabled": {
+    "message": "เปิดใช้งาน"
+  },
+  "lblEntryConstant": {
+    "message": "แสดงตลอด"
+  },
+  "lblEntryRegex": {
+    "message": "ใช้ Regex"
+  },
+  "emptyLore": {
+    "message": "ยังไม่มีรายการ Lorebook เพิ่มข้อมูลสถานที่หรือกติกาของโลกนิยายเพื่อประหยัดโทเค็นถาวร"
+  },
+  "tokWindowsTitle": {
+    "message": "สัดส่วนหน้าต่างบริบท (8K / 16K / 24K / 32K)"
+  },
+  "tokFieldBreakdown": {
+    "message": "โทเค็นแยกตามฟิลด์"
+  },
+  "tokScratchTitle": {
+    "message": "ตัวคำนวณโทเค็น 6 ภาษา (EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt)"
+  },
+  "tokScratchPlaceholder": {
+    "message": "วางหรือพิมพ์บทสนทนาและรายละเอียดตัวละครในภาษาไทย อังกฤษ ญี่ปุ่น เกาหลี จีน หรือเวียดนาม..."
+  },
+  "tokAlways": {
+    "message": "ถาวร"
+  },
+  "tokDynamic": {
+    "message": "ตามบริบท"
+  },
+  "tokRemaining": {
+    "message": "คงเหลือ"
+  },
+  "tokEstTurns": {
+    "message": "รอบโดยประมาณ"
+  },
+  "sandboxTitle": {
+    "message": "ตัวทดสอบแถบสถานะ HTML & Regex ในแซนด์บ็อกซ์"
+  },
+  "sandboxSubtitle": {
+    "message": "กรอง <script>, on* และ javascript: ออกทั้งหมดก่อนแสดงผลใน iframe แยกส่วน"
+  },
+  "lblFindRegex": {
+    "message": "รูปแบบ Regex ที่ค้นหา"
+  },
+  "lblFlags": {
+    "message": "Flags"
+  },
+  "lblReplaceHtml": {
+    "message": "เทมเพลต HTML แทนที่"
+  },
+  "lblSampleInput": {
+    "message": "ข้อความนิยายตัวอย่าง"
+  },
+  "lblLivePreview": {
+    "message": "ตัวอย่างในแซนด์บ็อกซ์แยกส่วน"
+  },
+  "lblSanitizedCode": {
+    "message": "โค้ด HTML ที่ผ่านการกรองแล้ว"
+  },
+  "btnCopyHtml": {
+    "message": "คัดลอก HTML ปลอดภัย"
+  },
+  "btnCopyRule": {
+    "message": "คัดลอก Regex JSON"
+  },
+  "btnTestXss": {
+    "message": "ทดสอบเกราะ XSS"
+  },
+  "xssClean": {
+    "message": "ไม่พบโค้ดอันตราย"
+  },
+  "xssBlocked": {
+    "message": "บล็อกโค้ดไม่ปลอดภัยแล้ว"
+  },
+  "footerNotice": {
+    "message": "โอเพนซอร์ส MIT · ทำงานออฟไลน์ 100% บนเครื่อง · ไม่มีเซิร์ฟเวอร์ · ไม่ติดตามข้อมูล"
+  },
+  "toastImported": {
+    "message": "โหลดการ์ดตัวละครสำเร็จ"
+  },
+  "toastExported": {
+    "message": "บันทึกไฟล์เรียบร้อยแล้ว"
+  },
+  "toastCopied": {
+    "message": "คัดลอกไปยังคลิปบอร์ดแล้ว"
+  },
+  "toastError": {
+    "message": "ไม่สามารถอ่านไฟล์ได้"
+  },
+  "diagClean": {
+    "message": "ผ่านการตรวจสอบโครงสร้างและพรอมต์ครบทุกข้อ ไม่มีคำเตือน"
+  },
+  "colField": {
+    "message": "ฟิลด์"
+  },
+  "colChars": {
+    "message": "ตัวอักษร"
+  },
+  "colTokens": {
+    "message": "โทเค็นประมาณการ"
+  },
+  "colScope": {
+    "message": "ขอบเขต"
+  },
+  "statusOptimal": {
+    "message": "เหมาะสม"
+  },
+  "statusTight": {
+    "message": "ค่อนข้างแน่น"
+  },
+  "statusOverloaded": {
+    "message": "เกินงบ"
+  }
+}

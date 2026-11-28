@@ -5,9 +5,36 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 [![Spec: V1 / V2 / V3](https://img.shields.io/badge/spec-CharaCard%20V1%20%7C%20V2%20%7C%20V3-purple.svg)](#character-card-v2--v3-specification-cheat-sheet)
 
-A **zero-dependency** TypeScript library and CLI for inspecting, validating, linting, converting, and token-budgeting **Character Card V1, V2 (`chara_card_v2`), and V3 (`chara_card_v3`)** JSON and PNG files.
+A **zero-dependency** TypeScript library, CLI, and **100% offline Manifest V3 Chrome Extension** for inspecting, validating, linting, converting, and token-budgeting **Character Card V1, V2 (`chara_card_v2`), and V3 (`chara_card_v3`)** JSON and PNG files.
 
 Works out of the box with cards created for [Rubii AI](https://rubii.ai), SillyTavern, and any platform supporting the open Character Card V2 / V3 community standards.
+
+---
+
+## Chrome Extension (100% Offline · Manifest V3 · Zero Permissions)
+
+The [`extension/`](extension/) directory packages the core browser-native TypeScript engine into a self-contained **Manifest V3 Chrome Extension** (`Character Card & Story Toolkit — V2/V3 PNG & Lorebook Manager`):
+
+- **Zero Permissions & Zero Servers**: Declares `permissions: []` with no `host_permissions`, no `tabs`, no `cookies`, no analytics, and no remote API calls. Every PNG/JSON card stays strictly inside your local browser.
+- **Drag-and-Drop Inspector & Editor**: Open local V1 / V2 / V3 PNG (`chara` / `ccv3`) or JSON cards, edit character sheets & Lorebook entries, view live schema + prompt diagnostics, and export clean V2/V3 JSON or repack PNG files with verified IEEE 802.3 CRC-32 `tEXt` chunks.
+- **6-Script Token Budgeter**: Estimate token usage across **English, Traditional Chinese (繁體中文), Japanese (日本語), Korean (한국어), Thai (ไทย), and Vietnamese (Tiếng Việt)** against **8K / 16K / 24K / 32K** context windows.
+- **Zero-XSS Styles & Regex Sandbox**: Test RPG status bars, sealed letters, and story dispatch overlays with an allowlist HTML sanitizer (strips `<script>`, inline `on*`, and `javascript:` URIs) rendered inside an isolated `<iframe sandbox="">`.
+- **6 Built-in Locales**: Full Chrome `_locales/` support for `en`, `zh_TW`, `ja`, `ko`, `th`, and `vi`.
+
+### Build & Load Unpacked Locally
+
+```bash
+npm install
+npm run build:extension
+```
+
+Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `extension/dist/`.
+
+To create a clean Chrome Web Store upload ZIP:
+
+```bash
+node extension/scripts/build-extension.mjs --zip ./character-card-toolkit-cws-v1.0.0.zip
+```
 
 ---
 
@@ -24,7 +51,7 @@ Works out of the box with cards created for [Rubii AI](https://rubii.ai), SillyT
 
 ## Quickstart (CLI)
 
-Run directly with `npx` (Node.js 20+) or install globally:
+Run directly with `npx` (Node.js >= 20) or install globally:
 
 ```bash
 npm install -g character-card-toolkit

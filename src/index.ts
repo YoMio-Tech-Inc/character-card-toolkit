@@ -1,7 +1,11 @@
 export {
   DEFAULT_CONTEXT_WINDOWS,
+  analyzeScriptTokens,
   analyzeTokenBudget,
   estimateTokens,
+  type ScriptSegmentMetrics,
+  type ScriptTokenBreakdown,
+  type ScriptWindowShare,
   type TokenBudgetOptions,
 } from './tokens.js';
 
@@ -33,6 +37,15 @@ export {
   createCardTemplate,
   type TemplatePreset,
 } from './templates.js';
+
+export {
+  BUILTIN_STYLE_PRESETS,
+  applyRegexRule,
+  sanitizeHtmlForSandbox,
+  type RegexPreviewResult,
+  type RegexStyleRule,
+  type SanitizeResult,
+} from './sandbox.js';
 
 export type {
   AnyCharacterCard,

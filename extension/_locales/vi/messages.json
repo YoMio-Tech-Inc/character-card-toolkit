@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card & Story Toolkit — Quản lý PNG V2/V3 & Lorebook"
+  },
+  "extShortName": {
+    "message": "Card Toolkit"
+  },
+  "extDescription": {
+    "message": "Trình sửa Character Card V1/V2/V3 PNG/JSON ngoại tuyến 100%, quản lý Lorebook, tính token 6 ngôn ngữ và xem trước Regex."
+  },
+  "actionTitle": {
+    "message": "Mở Character Card & Story Toolkit"
+  },
+  "badgeOffline": {
+    "message": "Ngoại tuyến 100% · 0 Quyền"
+  },
+  "popupSubtitle": {
+    "message": "Studio PNG & JSON V1/V2/V3 chạy cục bộ"
+  },
+  "dropTitle": {
+    "message": "Kéo thả thẻ nhân vật PNG hoặc JSON"
+  },
+  "dropHint": {
+    "message": "Đọc tệp V1/V2/V3 PNG (chara / ccv3) & JSON ngay trên máy — không gửi lên máy chủ"
+  },
+  "btnPickFile": {
+    "message": "Chọn tệp"
+  },
+  "btnLoadDemo": {
+    "message": "Nạp thẻ mẫu"
+  },
+  "btnOpenWorkspace": {
+    "message": "Mở không gian đầy đủ"
+  },
+  "btnExportV2Json": {
+    "message": "Xuất V2 JSON"
+  },
+  "btnExportV3Json": {
+    "message": "Xuất V3 JSON"
+  },
+  "btnExportPng": {
+    "message": "Xuất PNG (CRC-32)"
+  },
+  "btnSwapCover": {
+    "message": "Đổi ảnh bìa PNG"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "Mở trong trình chuyển đổi Rubii AI"
+  },
+  "btnTryRubii": {
+    "message": "Trải nghiệm trên Rubii AI"
+  },
+  "tabEditor": {
+    "message": "Kiểm tra & Sửa"
+  },
+  "tabLorebook": {
+    "message": "Lorebook"
+  },
+  "tabTokens": {
+    "message": "Ngân sách Token"
+  },
+  "tabSandbox": {
+    "message": "Kiểu & Regex"
+  },
+  "statSpec": {
+    "message": "Chuẩn thẻ"
+  },
+  "statValidation": {
+    "message": "Kiểm duyệt"
+  },
+  "statLintScore": {
+    "message": "Điểm chất lượng"
+  },
+  "statPermTokens": {
+    "message": "Token cố định"
+  },
+  "statContext24k": {
+    "message": "Tỷ lệ khung 24K"
+  },
+  "statusValid": {
+    "message": "HỢP LỆ"
+  },
+  "statusErrors": {
+    "message": "CẦN SỬA"
+  },
+  "sectionCoreFields": {
+    "message": "Các trường thiết lập nhân vật"
+  },
+  "sectionDiagnostics": {
+    "message": "Chẩn đoán cấu trúc & prompt trực tiếp"
+  },
+  "lblName": {
+    "message": "Tên nhân vật"
+  },
+  "lblCreator": {
+    "message": "Tác giả"
+  },
+  "lblVersion": {
+    "message": "Phiên bản"
+  },
+  "lblTags": {
+    "message": "Thẻ phân loại (phân tách bằng dấu phẩy)"
+  },
+  "lblDescription": {
+    "message": "Mô tả nhân vật (Cố định)"
+  },
+  "lblPersonality": {
+    "message": "Tính cách (Cố định)"
+  },
+  "lblScenario": {
+    "message": "Bối cảnh (Cố định)"
+  },
+  "lblFirstMes": {
+    "message": "Cảnh mở đầu (first_mes)"
+  },
+  "lblMesExample": {
+    "message": "Hội thoại mẫu (mes_example)"
+  },
+  "lblSystemPrompt": {
+    "message": "Chỉ dẫn hệ thống (system_prompt)"
+  },
+  "lblPostHistory": {
+    "message": "Chỉ dẫn sau lịch sử"
+  },
+  "lblCreatorNotes": {
+    "message": "Ghi chú tác giả"
+  },
+  "lblAltGreetings": {
+    "message": "Lời mở đầu thay thế (ngăn bằng ---)"
+  },
+  "lblLorebookMeta": {
+    "message": "Cài đặt Worldbook / Lorebook"
+  },
+  "lblBookName": {
+    "message": "Tên Worldbook"
+  },
+  "lblScanDepth": {
+    "message": "Độ sâu quét"
+  },
+  "lblBookBudget": {
+    "message": "Hạn mức token"
+  },
+  "btnAddEntry": {
+    "message": "+ Thêm mục Lore"
+  },
+  "btnDelete": {
+    "message": "Xóa"
+  },
+  "lblEntryTitle": {
+    "message": "Tiêu đề mục"
+  },
+  "lblEntryKeys": {
+    "message": "Từ khóa kích hoạt (cách nhau bằng dấu phẩy)"
+  },
+  "lblEntryContent": {
+    "message": "Nội dung thế giới quan"
+  },
+  "lblEntryOrder": {
+    "message": "Thứ tự"
+  },
+  "lblEntryPosition": {
+    "message": "Vị trí chèn"
+  },
+  "lblEntryEnabled": {
+    "message": "Bật"
+  },
+  "lblEntryConstant": {
+    "message": "Luôn kích hoạt"
+  },
+  "lblEntryRegex": {
+    "message": "Khóa Regex"
+  },
+  "emptyLore": {
+    "message": "Chưa có mục Lorebook nào. Tách địa danh và phe phái thành mục kích hoạt theo từ khóa để giữ ngữ cảnh dài hơn."
+  },
+  "tokWindowsTitle": {
+    "message": "Tỷ lệ cửa sổ ngữ cảnh (8K / 16K / 24K / 32K)"
+  },
+  "tokFieldBreakdown": {
+    "message": "Phân bổ token theo trường"
+  },
+  "tokScratchTitle": {
+    "message": "Bộ ước tính Token 6 ngôn ngữ (EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt)"
+  },
+  "tokScratchPlaceholder": {
+    "message": "Dán hoặc nhập đoạn mô tả nhân vật bằng tiếng Việt, Anh, Nhật, Hàn, Thái hoặc Hoa để ước tính token BPE..."
+  },
+  "tokAlways": {
+    "message": "Cố định"
+  },
+  "tokDynamic": {
+    "message": "Động"
+  },
+  "tokRemaining": {
+    "message": "còn trống"
+  },
+  "tokEstTurns": {
+    "message": "lượt dự kiến"
+  },
+  "sandboxTitle": {
+    "message": "Trình gỡ lỗi thanh trạng thái HTML & Regex an toàn"
+  },
+  "sandboxSubtitle": {
+    "message": "Loại bỏ hoàn toàn <script>, thuộc tính on* và javascript: trước khi hiển thị trong iframe cách ly."
+  },
+  "lblFindRegex": {
+    "message": "Biểu thức Regex tìm kiếm"
+  },
+  "lblFlags": {
+    "message": "Cờ (Flags)"
+  },
+  "lblReplaceHtml": {
+    "message": "Mẫu HTML thay thế"
+  },
+  "lblSampleInput": {
+    "message": "Đoạn truyện mẫu"
+  },
+  "lblLivePreview": {
+    "message": "Xem trước trong Sandbox cách ly"
+  },
+  "lblSanitizedCode": {
+    "message": "Mã HTML đã làm sạch"
+  },
+  "btnCopyHtml": {
+    "message": "Sao chép HTML sạch"
+  },
+  "btnCopyRule": {
+    "message": "Sao chép Regex JSON"
+  },
+  "btnTestXss": {
+    "message": "Kiểm thử khiên XSS"
+  },
+  "xssClean": {
+    "message": "Không phát hiện mã độc"
+  },
+  "xssBlocked": {
+    "message": "Đã chặn phần tử nguy hiểm"
+  },
+  "footerNotice": {
+    "message": "Mã nguồn mở MIT · Xử lý ngoại tuyến 100% · Không máy chủ · Không theo dõi"
+  },
+  "toastImported": {
+    "message": "Đã nạp thẻ nhân vật"
+  },
+  "toastExported": {
+    "message": "Đã xuất tệp về máy"
+  },
+  "toastCopied": {
+    "message": "Đã sao chép vào khay nhớ tạm"
+  },
+  "toastError": {
+    "message": "Không thể phân tích tệp"
+  },
+  "diagClean": {
+    "message": "Tất cả kiểm tra cấu trúc và quy tắc prompt đều đạt, 0 cảnh báo."
+  },
+  "colField": {
+    "message": "Trường"
+  },
+  "colChars": {
+    "message": "Ký tự"
+  },
+  "colTokens": {
+    "message": "Token ước tính"
+  },
+  "colScope": {
+    "message": "Phạm vi"
+  },
+  "statusOptimal": {
+    "message": "Tối ưu"
+  },
+  "statusTight": {
+    "message": "Khá sát"
+  },
+  "statusOverloaded": {
+    "message": "Quá tải"
+  }
+}

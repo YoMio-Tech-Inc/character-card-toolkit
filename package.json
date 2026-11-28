@@ -47,9 +47,11 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
-    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
-    "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "clean": "rm -rf dist dist-test"
+    "build:extension": "node extension/scripts/build-extension.mjs",
+    "package:extension": "node extension/scripts/build-extension.mjs --zip /tmp/rubii-chrome-ext/character-card-toolkit-cws-v1.0.0.zip",
+    "test": "npm run build && npm run build:extension && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p extension/tsconfig.json",
+    "clean": "rm -rf dist dist-test extension/dist"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card 角色卡與互動小說工具箱 — V2/V3 PNG 與世界書管理"
+  },
+  "extShortName": {
+    "message": "角色卡工具箱"
+  },
+  "extDescription": {
+    "message": "100% 本機離線 Character Card V1/V2/V3 PNG 與 JSON 編輯器、Lorebook 世界書管理、6 語 Token 上下文預算與沙盒 Regex 狀態欄預覽。"
+  },
+  "actionTitle": {
+    "message": "開啟角色卡與互動小說工具箱"
+  },
+  "badgeOffline": {
+    "message": "100% 本機離線 · 零權限"
+  },
+  "popupSubtitle": {
+    "message": "離線 V1 / V2 / V3 PNG 與 JSON 工作台"
+  },
+  "dropTitle": {
+    "message": "拖曳匯入角色卡 PNG 或 JSON"
+  },
+  "dropHint": {
+    "message": "直接在本機解析 V1/V2/V3 PNG（chara / ccv3）與 JSON，檔案永不離開瀏覽器"
+  },
+  "btnPickFile": {
+    "message": "選擇檔案"
+  },
+  "btnLoadDemo": {
+    "message": "載入示範卡"
+  },
+  "btnOpenWorkspace": {
+    "message": "開啟完整工作台"
+  },
+  "btnExportV2Json": {
+    "message": "匯出 V2 JSON"
+  },
+  "btnExportV3Json": {
+    "message": "匯出 V3 JSON"
+  },
+  "btnExportPng": {
+    "message": "重封 PNG（CRC-32）"
+  },
+  "btnSwapCover": {
+    "message": "更換封面 PNG"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "在 Rubii AI 網頁轉換器開啟"
+  },
+  "btnTryRubii": {
+    "message": "前往 Rubii AI 體驗"
+  },
+  "tabEditor": {
+    "message": "解析與編輯"
+  },
+  "tabLorebook": {
+    "message": "世界書 Lorebook"
+  },
+  "tabTokens": {
+    "message": "Token 預算"
+  },
+  "tabSandbox": {
+    "message": "樣式與 Regex"
+  },
+  "statSpec": {
+    "message": "規格版本"
+  },
+  "statValidation": {
+    "message": "結構驗證"
+  },
+  "statLintScore": {
+    "message": "寫作品質分"
+  },
+  "statPermTokens": {
+    "message": "常駐 Token"
+  },
+  "statContext24k": {
+    "message": "24K 上下文占比"
+  },
+  "statusValid": {
+    "message": "通過"
+  },
+  "statusErrors": {
+    "message": "待修正"
+  },
+  "sectionCoreFields": {
+    "message": "角色設定欄位"
+  },
+  "sectionDiagnostics": {
+    "message": "即時結構驗證與寫作診斷"
+  },
+  "lblName": {
+    "message": "角色名稱"
+  },
+  "lblCreator": {
+    "message": "創作者"
+  },
+  "lblVersion": {
+    "message": "角色版本"
+  },
+  "lblTags": {
+    "message": "標籤（逗號分隔）"
+  },
+  "lblDescription": {
+    "message": "角色描述（常駐）"
+  },
+  "lblPersonality": {
+    "message": "性格摘要（常駐）"
+  },
+  "lblScenario": {
+    "message": "場景設定（常駐）"
+  },
+  "lblFirstMes": {
+    "message": "開場劇情（first_mes）"
+  },
+  "lblMesExample": {
+    "message": "示範對話（mes_example）"
+  },
+  "lblSystemPrompt": {
+    "message": "系統指令（system_prompt）"
+  },
+  "lblPostHistory": {
+    "message": "歷史後置指令（post_history）"
+  },
+  "lblCreatorNotes": {
+    "message": "作者備註"
+  },
+  "lblAltGreetings": {
+    "message": "備用開場白（以 --- 分隔）"
+  },
+  "lblLorebookMeta": {
+    "message": "世界書 / Lorebook 設定"
+  },
+  "lblBookName": {
+    "message": "世界書名稱"
+  },
+  "lblScanDepth": {
+    "message": "掃描深度"
+  },
+  "lblBookBudget": {
+    "message": "Token 上限"
+  },
+  "btnAddEntry": {
+    "message": "+ 新增詞條"
+  },
+  "btnDelete": {
+    "message": "刪除"
+  },
+  "lblEntryTitle": {
+    "message": "詞條標題"
+  },
+  "lblEntryKeys": {
+    "message": "觸發關鍵字（逗號分隔）"
+  },
+  "lblEntryContent": {
+    "message": "世界觀設定內容"
+  },
+  "lblEntryOrder": {
+    "message": "排序"
+  },
+  "lblEntryPosition": {
+    "message": "插入位置"
+  },
+  "lblEntryEnabled": {
+    "message": "啟用"
+  },
+  "lblEntryConstant": {
+    "message": "常駐生效"
+  },
+  "lblEntryRegex": {
+    "message": "正則匹配"
+  },
+  "emptyLore": {
+    "message": "尚未建立世界書詞條。建議將地點、勢力與專有名詞移入關鍵字觸發詞條以節省常駐上下文。"
+  },
+  "tokWindowsTitle": {
+    "message": "上下文視窗占比（8K / 16K / 24K / 32K）"
+  },
+  "tokFieldBreakdown": {
+    "message": "各欄位 Token 分配"
+  },
+  "tokScratchTitle": {
+    "message": "多語腳本 Token 估算器（EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt）"
+  },
+  "tokScratchPlaceholder": {
+    "message": "貼上或輸入任意語言的角色設定、對白或世界觀文字，即時估算 BPE Token 用量..."
+  },
+  "tokAlways": {
+    "message": "常駐"
+  },
+  "tokDynamic": {
+    "message": "動態"
+  },
+  "tokRemaining": {
+    "message": "剩餘空間"
+  },
+  "tokEstTurns": {
+    "message": "預估回合"
+  },
+  "sandboxTitle": {
+    "message": "沙盒安全 HTML 與 Regex 狀態欄除錯器"
+  },
+  "sandboxSubtitle": {
+    "message": "預覽前嚴格清洗 <script>、on* 事件與 javascript: 協定，並於隔離 iframe 內渲染。"
+  },
+  "lblFindRegex": {
+    "message": "匹配正則表達式（Find Regex）"
+  },
+  "lblFlags": {
+    "message": "旗標"
+  },
+  "lblReplaceHtml": {
+    "message": "替換 HTML 樣式範本"
+  },
+  "lblSampleInput": {
+    "message": "測試劇情原文"
+  },
+  "lblLivePreview": {
+    "message": "隔離沙盒即時預覽"
+  },
+  "lblSanitizedCode": {
+    "message": "清洗後安全 HTML"
+  },
+  "btnCopyHtml": {
+    "message": "複製安全 HTML"
+  },
+  "btnCopyRule": {
+    "message": "複製 Regex JSON"
+  },
+  "btnTestXss": {
+    "message": "測試 XSS 防護"
+  },
+  "xssClean": {
+    "message": "未檢出危險語法"
+  },
+  "xssBlocked": {
+    "message": "已攔截不安全語法"
+  },
+  "footerNotice": {
+    "message": "MIT 開源專案 · 100% 本機離線運算 · 零伺服器 · 零追蹤"
+  },
+  "toastImported": {
+    "message": "已成功載入角色卡"
+  },
+  "toastExported": {
+    "message": "已匯出至本機檔案"
+  },
+  "toastCopied": {
+    "message": "已複製到剪貼簿"
+  },
+  "toastError": {
+    "message": "檔案解析失敗"
+  },
+  "diagClean": {
+    "message": "所有結構驗證與寫作規範檢查皆完美通過，0 警告。"
+  },
+  "colField": {
+    "message": "欄位"
+  },
+  "colChars": {
+    "message": "字元數"
+  },
+  "colTokens": {
+    "message": "估算 Token"
+  },
+  "colScope": {
+    "message": "作用域"
+  },
+  "statusOptimal": {
+    "message": "充裕"
+  },
+  "statusTight": {
+    "message": "偏緊"
+  },
+  "statusOverloaded": {
+    "message": "過載"
+  }
+}

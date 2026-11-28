@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card & Story Toolkit — V2/V3 PNG & Lorebook Manager"
+  },
+  "extShortName": {
+    "message": "Card Toolkit"
+  },
+  "extDescription": {
+    "message": "100% offline Character Card V1/V2/V3 PNG & JSON editor, Lorebook manager, 6-script token budgeter, and sandbox Regex preview."
+  },
+  "actionTitle": {
+    "message": "Open Character Card & Story Toolkit"
+  },
+  "badgeOffline": {
+    "message": "100% Local · 0 Permissions"
+  },
+  "popupSubtitle": {
+    "message": "Offline V1 / V2 / V3 PNG & JSON Studio"
+  },
+  "dropTitle": {
+    "message": "Drop Character Card PNG or JSON"
+  },
+  "dropHint": {
+    "message": "Reads local V1/V2/V3 PNG (chara / ccv3) & JSON files — never leaves your browser"
+  },
+  "btnPickFile": {
+    "message": "Choose File"
+  },
+  "btnLoadDemo": {
+    "message": "Load Starter Card"
+  },
+  "btnOpenWorkspace": {
+    "message": "Open Full Workspace"
+  },
+  "btnExportV2Json": {
+    "message": "Export V2 JSON"
+  },
+  "btnExportV3Json": {
+    "message": "Export V3 JSON"
+  },
+  "btnExportPng": {
+    "message": "Export PNG (CRC-32)"
+  },
+  "btnSwapCover": {
+    "message": "Replace PNG Art"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "Open in Rubii AI Web Converter"
+  },
+  "btnTryRubii": {
+    "message": "Try on Rubii AI"
+  },
+  "tabEditor": {
+    "message": "Inspector & Editor"
+  },
+  "tabLorebook": {
+    "message": "Lorebook"
+  },
+  "tabTokens": {
+    "message": "Token Budget"
+  },
+  "tabSandbox": {
+    "message": "Styles & Regex"
+  },
+  "statSpec": {
+    "message": "Spec"
+  },
+  "statValidation": {
+    "message": "Validation"
+  },
+  "statLintScore": {
+    "message": "Lint Score"
+  },
+  "statPermTokens": {
+    "message": "Permanent Tokens"
+  },
+  "statContext24k": {
+    "message": "24K Context Share"
+  },
+  "statusValid": {
+    "message": "VALID"
+  },
+  "statusErrors": {
+    "message": "NEEDS FIX"
+  },
+  "sectionCoreFields": {
+    "message": "Character Sheet Fields"
+  },
+  "sectionDiagnostics": {
+    "message": "Live Schema & Prompt Diagnostics"
+  },
+  "lblName": {
+    "message": "Character Name"
+  },
+  "lblCreator": {
+    "message": "Creator"
+  },
+  "lblVersion": {
+    "message": "Card Version"
+  },
+  "lblTags": {
+    "message": "Tags (comma-separated)"
+  },
+  "lblDescription": {
+    "message": "Description (Permanent)"
+  },
+  "lblPersonality": {
+    "message": "Personality (Permanent)"
+  },
+  "lblScenario": {
+    "message": "Scenario (Permanent)"
+  },
+  "lblFirstMes": {
+    "message": "Opening Scene (first_mes)"
+  },
+  "lblMesExample": {
+    "message": "Example Dialogue (mes_example)"
+  },
+  "lblSystemPrompt": {
+    "message": "System Prompt"
+  },
+  "lblPostHistory": {
+    "message": "Post-History Instructions"
+  },
+  "lblCreatorNotes": {
+    "message": "Creator Notes"
+  },
+  "lblAltGreetings": {
+    "message": "Alternate Greetings (separate with ---)"
+  },
+  "lblLorebookMeta": {
+    "message": "Worldbook / Lorebook Settings"
+  },
+  "lblBookName": {
+    "message": "Book Name"
+  },
+  "lblScanDepth": {
+    "message": "Scan Depth"
+  },
+  "lblBookBudget": {
+    "message": "Token Budget"
+  },
+  "btnAddEntry": {
+    "message": "+ Add Lore Entry"
+  },
+  "btnDelete": {
+    "message": "Remove"
+  },
+  "lblEntryTitle": {
+    "message": "Entry Name"
+  },
+  "lblEntryKeys": {
+    "message": "Trigger Keys (comma-separated)"
+  },
+  "lblEntryContent": {
+    "message": "Lore Content"
+  },
+  "lblEntryOrder": {
+    "message": "Order"
+  },
+  "lblEntryPosition": {
+    "message": "Position"
+  },
+  "lblEntryEnabled": {
+    "message": "Enabled"
+  },
+  "lblEntryConstant": {
+    "message": "Always Active"
+  },
+  "lblEntryRegex": {
+    "message": "Regex Keys"
+  },
+  "emptyLore": {
+    "message": "No Lorebook entries yet. Add world locations, factions, or rules triggered by keywords."
+  },
+  "tokWindowsTitle": {
+    "message": "Context Window Fit (8K / 16K / 24K / 32K)"
+  },
+  "tokFieldBreakdown": {
+    "message": "Per-Field Token Allocation"
+  },
+  "tokScratchTitle": {
+    "message": "Multi-Script Token Estimator (EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt)"
+  },
+  "tokScratchPlaceholder": {
+    "message": "Paste or type dialogue, lore, or character description in any language to estimate BPE token usage..."
+  },
+  "tokAlways": {
+    "message": "Permanent"
+  },
+  "tokDynamic": {
+    "message": "Dynamic"
+  },
+  "tokRemaining": {
+    "message": "remaining"
+  },
+  "tokEstTurns": {
+    "message": "est. turns"
+  },
+  "sandboxTitle": {
+    "message": "Sandbox-Safe HTML & Regex Status Bar Debugger"
+  },
+  "sandboxSubtitle": {
+    "message": "Strictly strips <script>, inline on* handlers, and javascript: URIs before isolated iframe preview."
+  },
+  "lblFindRegex": {
+    "message": "Find Regex Pattern"
+  },
+  "lblFlags": {
+    "message": "Flags"
+  },
+  "lblReplaceHtml": {
+    "message": "Replacement HTML Template"
+  },
+  "lblSampleInput": {
+    "message": "Sample Narrative Text"
+  },
+  "lblLivePreview": {
+    "message": "Isolated Sandbox Preview"
+  },
+  "lblSanitizedCode": {
+    "message": "Sanitized HTML Output"
+  },
+  "btnCopyHtml": {
+    "message": "Copy Safe HTML"
+  },
+  "btnCopyRule": {
+    "message": "Copy Regex JSON"
+  },
+  "btnTestXss": {
+    "message": "Test XSS Shield"
+  },
+  "xssClean": {
+    "message": "Zero threats detected"
+  },
+  "xssBlocked": {
+    "message": "Blocked unsafe vectors"
+  },
+  "footerNotice": {
+    "message": "MIT Open Source · 100% Local Offline Processing · Zero Servers · Zero Tracking"
+  },
+  "toastImported": {
+    "message": "Loaded card successfully"
+  },
+  "toastExported": {
+    "message": "Exported file locally"
+  },
+  "toastCopied": {
+    "message": "Copied to clipboard"
+  },
+  "toastError": {
+    "message": "Could not parse file"
+  },
+  "diagClean": {
+    "message": "All schema checks and prompt lint rules passed with zero warnings."
+  },
+  "colField": {
+    "message": "Field"
+  },
+  "colChars": {
+    "message": "Chars"
+  },
+  "colTokens": {
+    "message": "Est. Tokens"
+  },
+  "colScope": {
+    "message": "Scope"
+  },
+  "statusOptimal": {
+    "message": "Optimal"
+  },
+  "statusTight": {
+    "message": "Tight"
+  },
+  "statusOverloaded": {
+    "message": "Overloaded"
+  }
+}

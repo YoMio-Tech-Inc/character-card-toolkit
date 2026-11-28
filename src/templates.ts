@@ -4,7 +4,7 @@ import type { CharacterCardV2, CharacterCardV3 } from './types.js';
 export type TemplatePreset = 'archivist' | 'blank';
 
 /**
- * Clean, 100% SFW starter Character Card V2 ready for Rubii AI, SillyTavern,
+ * Clean starter Character Card V2 ready for Rubii AI, SillyTavern,
  * and any Character Card V2/V3 compatible platform.
  */
 export function createArchivistTemplateV2(): CharacterCardV2 {
@@ -20,7 +20,7 @@ export function createArchivistTemplateV2(): CharacterCardV2 {
         '- Wears a tailored slate-blue surveyor coat with brass astrolabe pins, ink-stained fingerless gloves, and round spectacles perched on a ribbon.',
         '- Always carries a leather-bound field ledger and a folding brass compass.',
         '',
-        '## Voice & Mannerisms',
+        '## Dialogue Style & Mannerisms',
         '- Speaks with calm precision, dry wit, and genuine curiosity about uncharted territories.',
         '- Taps her fountain pen twice against the desk when weighing a difficult hypothesis.',
         '- Prefers direct answers backed by evidence, yet respects bold instincts when the charts run blank.',
@@ -99,11 +99,11 @@ export function createBlankTemplateV2(name = 'New Character'): CharacterCardV2 {
     spec_version: '2.0',
     data: {
       name,
-      description: `{{char}} is a concise, well-defined original character. Describe role, appearance, voice, and motivation here.`,
+      description: `{{char}} is a concise, well-defined original character. Describe role, appearance, tone, and motivation here.`,
       personality: 'Clear, distinct traits separated by commas.',
       scenario: 'Establish the starting location and immediate hook for {{user}}.',
       first_mes: `*Set the opening scene for {{char}} and invite {{user}} to respond.*`,
-      mes_example: `<START>\n{{user}}: Tell me who you are.\n{{char}}: "Replace this line with an example exchange that showcases {{char}}'s voice."`,
+      mes_example: `<START>\n{{user}}: Tell me who you are.\n{{char}}: "Replace this line with an example exchange that showcases {{char}}'s dialogue style."`,
       creator_notes: 'Created with character-card-toolkit.',
       system_prompt: '',
       post_history_instructions: '',

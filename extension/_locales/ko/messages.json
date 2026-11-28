@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card 스토리 툴킷 — V2/V3 PNG 및 로어북 관리"
+  },
+  "extShortName": {
+    "message": "캐릭터 카드 툴"
+  },
+  "extDescription": {
+    "message": "100% 오프라인 Character Card V1/V2/V3 PNG·JSON 편집기, 로어북 관리, 6개 언어 토큰 계산기, 안전한 Regex 상태바 미리보기."
+  },
+  "actionTitle": {
+    "message": "Character Card 툴킷 열기"
+  },
+  "badgeOffline": {
+    "message": "100% 로컬 · 권한 0개"
+  },
+  "popupSubtitle": {
+    "message": "오프라인 V1 / V2 / V3 PNG & JSON 스튜디오"
+  },
+  "dropTitle": {
+    "message": "캐릭터 카드 PNG 또는 JSON 드롭"
+  },
+  "dropHint": {
+    "message": "V1/V2/V3 PNG(chara / ccv3) 및 JSON을 브라우저 안에서 바로 분석합니다"
+  },
+  "btnPickFile": {
+    "message": "파일 선택"
+  },
+  "btnLoadDemo": {
+    "message": "예제 카드 불러오기"
+  },
+  "btnOpenWorkspace": {
+    "message": "전체 워크스페이스 열기"
+  },
+  "btnExportV2Json": {
+    "message": "V2 JSON 내보내기"
+  },
+  "btnExportV3Json": {
+    "message": "V3 JSON 내보내기"
+  },
+  "btnExportPng": {
+    "message": "PNG 저장 (CRC-32)"
+  },
+  "btnSwapCover": {
+    "message": "표지 PNG 교체"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "Rubii AI 웹 변환기에서 열기"
+  },
+  "btnTryRubii": {
+    "message": "Rubii AI에서 시작하기"
+  },
+  "tabEditor": {
+    "message": "분석 및 편집"
+  },
+  "tabLorebook": {
+    "message": "로어북"
+  },
+  "tabTokens": {
+    "message": "토큰 예산"
+  },
+  "tabSandbox": {
+    "message": "스타일 & Regex"
+  },
+  "statSpec": {
+    "message": "스펙"
+  },
+  "statValidation": {
+    "message": "검증 상태"
+  },
+  "statLintScore": {
+    "message": "품질 점수"
+  },
+  "statPermTokens": {
+    "message": "상시 토큰"
+  },
+  "statContext24k": {
+    "message": "24K 점유율"
+  },
+  "statusValid": {
+    "message": "정상"
+  },
+  "statusErrors": {
+    "message": "수정 필요"
+  },
+  "sectionCoreFields": {
+    "message": "캐릭터 시트 항목"
+  },
+  "sectionDiagnostics": {
+    "message": "실시간 스키마 및 프롬프트 진단"
+  },
+  "lblName": {
+    "message": "캐릭터 이름"
+  },
+  "lblCreator": {
+    "message": "제작자"
+  },
+  "lblVersion": {
+    "message": "버전"
+  },
+  "lblTags": {
+    "message": "태그 (쉼표 구분)"
+  },
+  "lblDescription": {
+    "message": "캐릭터 설명 (상시)"
+  },
+  "lblPersonality": {
+    "message": "성격 요약 (상시)"
+  },
+  "lblScenario": {
+    "message": "시나리오 배경 (상시)"
+  },
+  "lblFirstMes": {
+    "message": "첫 장면 (first_mes)"
+  },
+  "lblMesExample": {
+    "message": "예시 대화 (mes_example)"
+  },
+  "lblSystemPrompt": {
+    "message": "시스템 프롬프트"
+  },
+  "lblPostHistory": {
+    "message": "대화 후 지시문"
+  },
+  "lblCreatorNotes": {
+    "message": "제작자 노트"
+  },
+  "lblAltGreetings": {
+    "message": "대체 첫 장면 (--- 구분)"
+  },
+  "lblLorebookMeta": {
+    "message": "월드북 / 로어북 설정"
+  },
+  "lblBookName": {
+    "message": "로어북 이름"
+  },
+  "lblScanDepth": {
+    "message": "스캔 깊이"
+  },
+  "lblBookBudget": {
+    "message": "토큰 한도"
+  },
+  "btnAddEntry": {
+    "message": "+ 항목 추가"
+  },
+  "btnDelete": {
+    "message": "삭제"
+  },
+  "lblEntryTitle": {
+    "message": "항목 이름"
+  },
+  "lblEntryKeys": {
+    "message": "트리거 키워드 (쉼표 구분)"
+  },
+  "lblEntryContent": {
+    "message": "세계관 내용"
+  },
+  "lblEntryOrder": {
+    "message": "순서"
+  },
+  "lblEntryPosition": {
+    "message": "삽입 위치"
+  },
+  "lblEntryEnabled": {
+    "message": "활성"
+  },
+  "lblEntryConstant": {
+    "message": "항상 포함"
+  },
+  "lblEntryRegex": {
+    "message": "정규식 키"
+  },
+  "emptyLore": {
+    "message": "등록된 로어북 항목이 없습니다. 지명·세력 설정을 키워드 항목으로 분리하면 긴 서사 기억력을 지킬 수 있습니다."
+  },
+  "tokWindowsTitle": {
+    "message": "컨텍스트 창 점유율 (8K / 16K / 24K / 32K)"
+  },
+  "tokFieldBreakdown": {
+    "message": "항목별 토큰 배분"
+  },
+  "tokScratchTitle": {
+    "message": "다국어 스크립트 토큰 계산기 (EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt)"
+  },
+  "tokScratchPlaceholder": {
+    "message": "영어·한국어·일본어·중국어·태국어·베트남어 텍스트를 입력해 BPE 토큰 비중을 계산하세요..."
+  },
+  "tokAlways": {
+    "message": "상시"
+  },
+  "tokDynamic": {
+    "message": "동적"
+  },
+  "tokRemaining": {
+    "message": "남은 용량"
+  },
+  "tokEstTurns": {
+    "message": "예상 턴"
+  },
+  "sandboxTitle": {
+    "message": "샌드박스 HTML & Regex 상태바 디버거"
+  },
+  "sandboxSubtitle": {
+    "message": "<script>, on* 핸들러, javascript: 스킴을 완벽 차단한 뒤 격리 iframe에 표시합니다."
+  },
+  "lblFindRegex": {
+    "message": "찾을 정규식 (Find Regex)"
+  },
+  "lblFlags": {
+    "message": "플래그"
+  },
+  "lblReplaceHtml": {
+    "message": "치환 HTML 템플릿"
+  },
+  "lblSampleInput": {
+    "message": "테스트 스토리 본문"
+  },
+  "lblLivePreview": {
+    "message": "격리 샌드박스 미리보기"
+  },
+  "lblSanitizedCode": {
+    "message": "정제된 안전 HTML"
+  },
+  "btnCopyHtml": {
+    "message": "안전 HTML 복사"
+  },
+  "btnCopyRule": {
+    "message": "Regex JSON 복사"
+  },
+  "btnTestXss": {
+    "message": "XSS 차단 테스트"
+  },
+  "xssClean": {
+    "message": "위험 요소 없음"
+  },
+  "xssBlocked": {
+    "message": "위험 구문 차단됨"
+  },
+  "footerNotice": {
+    "message": "MIT 오픈소스 · 100% 로컬 오프라인 처리 · 서버 전송 없음 · 추적 없음"
+  },
+  "toastImported": {
+    "message": "카드를 불러왔습니다"
+  },
+  "toastExported": {
+    "message": "파일을 저장했습니다"
+  },
+  "toastCopied": {
+    "message": "클립보드에 복사했습니다"
+  },
+  "toastError": {
+    "message": "파일을 읽을 수 없습니다"
+  },
+  "diagClean": {
+    "message": "모든 스키마 검증과 프롬프트 규칙을 경고 없이 통과했습니다."
+  },
+  "colField": {
+    "message": "항목"
+  },
+  "colChars": {
+    "message": "글자 수"
+  },
+  "colTokens": {
+    "message": "예상 토큰"
+  },
+  "colScope": {
+    "message": "범위"
+  },
+  "statusOptimal": {
+    "message": "여유"
+  },
+  "statusTight": {
+    "message": "주의"
+  },
+  "statusOverloaded": {
+    "message": "과부하"
+  }
+}

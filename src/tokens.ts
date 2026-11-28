@@ -17,14 +17,39 @@ export interface TokenBudgetOptions {
   avgTokensPerTurn?: number;
 }
 
+export interface ScriptSegmentMetrics {
+  script: 'latin' | 'vietnamese' | 'cjk' | 'kana' | 'hangul' | 'thai' | 'symbols';
+  characters: number;
+  estimatedTokens: number;
+}
+
+export interface ScriptWindowShare {
+  windowTokens: number;
+  label: string;
+  sharePercent: number;
+  remainingTokens: number;
+  status: 'optimal' | 'tight' | 'overloaded';
+}
+
+export interface ScriptTokenBreakdown {
+  totalCharacters: number;
+  totalTokens: number;
+  segments: ScriptSegmentMetrics[];
+  windows: ScriptWindowShare[];
+}
+
+const VIETNAMESE_CHAR_RE = /[\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]/;
+const LATIN_WORD_RE = /^[A-Za-z0-9_'\u00c0-\u024f\u0400-\u04ff\u1e00-\u1eff]+$/;
+
 /**
  * Deterministic, zero-dependency multi-script token estimator.
  *
  * Calibrated for planning against modern BPE tokenizers (cl100k_base / o200k_base):
- * - CJK ideographs, Japanese Kana, and Korean Hangul average ~1.3–1.6 tokens per character
+ * - CJK ideographs, Japanese Kana, and Korean Hangul average ~1.2–1.6 tokens/char
  *   (counted conservatively at ~1.25 tokens/char for planning).
  * - Thai and Southeast Asian scripts without spaces average ~0.75 tokens/char.
- * - Latin/Cyrillic alphanumeric words average ~1.3 tokens per word (~4 chars/token).
+ * - Vietnamese diacritic words average ~1.35 tokens per syllable/word.
+ * - English/Latin alphanumeric words average ~1.2 tokens per word (~4 chars/token).
  * - Punctuation, symbols, and markdown syntax count toward structural tokens.
  */
 export function estimateTokens(text: string): number {
@@ -34,7 +59,7 @@ export function estimateTokens(text: string): number {
 
   let tokens = 0;
 
-  // Count CJK / Kana / Hangul characters
+  // Count CJK ideographs, Japanese Kana, and Korean Hangul characters
   const cjkMatches = trimmed.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]/g);
   const cjkCount = cjkMatches ? cjkMatches.length : 0;
   tokens += cjkCount * 1.25;
@@ -44,20 +69,22 @@ export function estimateTokens(text: string): number {
   const seaCount = seaMatches ? seaMatches.length : 0;
   tokens += seaCount * 0.75;
 
-  // Strip already-counted CJK & SEA characters to estimate Latin/other tokens
+  // Strip already-counted CJK & SEA characters to estimate Latin / Vietnamese / other tokens
   const remainder = trimmed.replace(
     /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\u0e00-\u0e7f\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/g,
     ' ',
   );
 
-  const segments = remainder.match(/[A-Za-z0-9_'\u00c0-\u024f\u0400-\u04ff]+|[^\s]/g);
+  const segments = remainder.match(/[A-Za-z0-9_'\u00c0-\u024f\u0400-\u04ff\u1e00-\u1eff]+|[^\s]/g);
   if (segments) {
     for (const seg of segments) {
-      if (/^[A-Za-z0-9_'\u00c0-\u024f\u0400-\u04ff]+$/.test(seg)) {
-        // Short common words ≈ 1 token; longer words split into subwords
-        tokens += seg.length <= 5 ? 1 : Math.ceil(seg.length / 4);
+      if (LATIN_WORD_RE.test(seg)) {
+        if (VIETNAMESE_CHAR_RE.test(seg)) {
+          tokens += seg.length <= 4 ? 1.35 : Math.ceil(seg.length / 3);
+        } else {
+          tokens += seg.length <= 5 ? 1 : Math.ceil(seg.length / 4);
+        }
       } else {
-        // Punctuation / brackets / markdown markers
         tokens += 0.7;
       }
     }
@@ -75,6 +102,84 @@ function formatWindowLabel(windowTokens: number): string {
     return `${windowTokens / 1024}K`;
   }
   return `${windowTokens}`;
+}
+
+/**
+ * Analyze multi-script distribution (English/Latin, Vietnamese, CJK/Han, Japanese Kana,
+ * Korean Hangul, Thai) and context window share across 8K / 16K / 24K / 32K.
+ */
+export function analyzeScriptTokens(
+  text: string,
+  windows: readonly number[] = DEFAULT_CONTEXT_WINDOWS,
+): ScriptTokenBreakdown {
+  const trimmed = text.trim();
+  const cjkChars = (trimmed.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) ?? []).length;
+  const kanaChars = (trimmed.match(/[\u3040-\u30ff]/g) ?? []).length;
+  const hangulChars = (trimmed.match(/[\uac00-\ud7af]/g) ?? []).length;
+  const thaiChars = (trimmed.match(/[\u0e00-\u0e7f]/g) ?? []).length;
+
+  const remainder = trimmed.replace(
+    /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\u0e00-\u0e7f]/g,
+    ' ',
+  );
+
+  let latinChars = 0;
+  let latinTok = 0;
+  let vietChars = 0;
+  let vietTok = 0;
+  let symChars = 0;
+  let symTok = 0;
+
+  const matches = remainder.match(/[A-Za-z0-9_'\u00c0-\u024f\u0400-\u04ff\u1e00-\u1eff]+|[^\s]/g) ?? [];
+  for (const seg of matches) {
+    if (LATIN_WORD_RE.test(seg)) {
+      if (VIETNAMESE_CHAR_RE.test(seg)) {
+        vietChars += seg.length;
+        vietTok += seg.length <= 4 ? 1.35 : Math.ceil(seg.length / 3);
+      } else {
+        latinChars += seg.length;
+        latinTok += seg.length <= 5 ? 1 : Math.ceil(seg.length / 4);
+      }
+    } else {
+      symChars += seg.length;
+      symTok += 0.7;
+    }
+  }
+
+  const totalTokens = estimateTokens(text);
+  const segments: ScriptSegmentMetrics[] = [
+    { script: 'latin', characters: latinChars, estimatedTokens: Math.ceil(latinTok) },
+    { script: 'vietnamese', characters: vietChars, estimatedTokens: Math.ceil(vietTok) },
+    { script: 'cjk', characters: cjkChars, estimatedTokens: Math.ceil(cjkChars * 1.25) },
+    { script: 'kana', characters: kanaChars, estimatedTokens: Math.ceil(kanaChars * 1.25) },
+    { script: 'hangul', characters: hangulChars, estimatedTokens: Math.ceil(hangulChars * 1.25) },
+    { script: 'thai', characters: thaiChars, estimatedTokens: Math.ceil(thaiChars * 0.75) },
+    { script: 'symbols', characters: symChars, estimatedTokens: Math.ceil(symTok) },
+  ];
+
+  const windowShares: ScriptWindowShare[] = windows.map((windowTokens) => {
+    const sharePercent = Number(((totalTokens / windowTokens) * 100).toFixed(1));
+    const remainingTokens = Math.max(0, windowTokens - totalTokens);
+    let status: ScriptWindowShare['status'];
+    if (sharePercent <= 25) status = 'optimal';
+    else if (sharePercent <= 45) status = 'tight';
+    else status = 'overloaded';
+
+    return {
+      windowTokens,
+      label: formatWindowLabel(windowTokens),
+      sharePercent,
+      remainingTokens,
+      status,
+    };
+  });
+
+  return {
+    totalCharacters: text.length,
+    totalTokens,
+    segments,
+    windows: windowShares,
+  };
 }
 
 /**

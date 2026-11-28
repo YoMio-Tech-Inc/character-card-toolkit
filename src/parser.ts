@@ -221,7 +221,7 @@ export function parseCardBuffer(
     };
   }
 
-  const text = Buffer.from(buffer).toString('utf8');
+  const text = new TextDecoder('utf-8').decode(buffer);
   return parseCardJson(text);
 }
 

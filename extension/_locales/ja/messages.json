@@ -1,0 +1,278 @@
+{
+  "extName": {
+    "message": "Character Card ストーリーツール — V2/V3 PNG・ロアブック管理"
+  },
+  "extShortName": {
+    "message": "キャラカード管理"
+  },
+  "extDescription": {
+    "message": "100%ローカル動作のCharacter Card V1/V2/V3 PNG・JSON編集、Lorebook管理、6言語トークン見積もり、安全なRegexプレビュー。"
+  },
+  "actionTitle": {
+    "message": "Character Card ツールを開く"
+  },
+  "badgeOffline": {
+    "message": "100% ローカル・権限ゼロ"
+  },
+  "popupSubtitle": {
+    "message": "オフライン V1 / V2 / V3 PNG & JSON スタジオ"
+  },
+  "dropTitle": {
+    "message": "キャラクターカード PNG / JSON をドロップ"
+  },
+  "dropHint": {
+    "message": "V1/V2/V3 PNG（chara / ccv3）と JSON をブラウザ内で完結解析"
+  },
+  "btnPickFile": {
+    "message": "ファイルを選択"
+  },
+  "btnLoadDemo": {
+    "message": "サンプル読込"
+  },
+  "btnOpenWorkspace": {
+    "message": "フル画面で開く"
+  },
+  "btnExportV2Json": {
+    "message": "V2 JSON 書出"
+  },
+  "btnExportV3Json": {
+    "message": "V3 JSON 書出"
+  },
+  "btnExportPng": {
+    "message": "PNG 書出 (CRC-32)"
+  },
+  "btnSwapCover": {
+    "message": "表紙PNGを変更"
+  },
+  "btnOpenRubiiConverter": {
+    "message": "Rubii AI Webコンバーターで開く"
+  },
+  "btnTryRubii": {
+    "message": "Rubii AI で試す"
+  },
+  "tabEditor": {
+    "message": "解析・編集"
+  },
+  "tabLorebook": {
+    "message": "ロアブック"
+  },
+  "tabTokens": {
+    "message": "トークン予算"
+  },
+  "tabSandbox": {
+    "message": "スタイル & Regex"
+  },
+  "statSpec": {
+    "message": "仕様"
+  },
+  "statValidation": {
+    "message": "検証結果"
+  },
+  "statLintScore": {
+    "message": "品質スコア"
+  },
+  "statPermTokens": {
+    "message": "常駐トークン"
+  },
+  "statContext24k": {
+    "message": "24K 占有率"
+  },
+  "statusValid": {
+    "message": "正常"
+  },
+  "statusErrors": {
+    "message": "要修正"
+  },
+  "sectionCoreFields": {
+    "message": "キャラクター設定フィールド"
+  },
+  "sectionDiagnostics": {
+    "message": "スキーマ検証・プロンプト診断"
+  },
+  "lblName": {
+    "message": "キャラクター名"
+  },
+  "lblCreator": {
+    "message": "作成者"
+  },
+  "lblVersion": {
+    "message": "バージョン"
+  },
+  "lblTags": {
+    "message": "タグ（カンマ区切り）"
+  },
+  "lblDescription": {
+    "message": "詳細設定（常駐）"
+  },
+  "lblPersonality": {
+    "message": "性格・特徴（常駐）"
+  },
+  "lblScenario": {
+    "message": "シナリオ背景（常駐）"
+  },
+  "lblFirstMes": {
+    "message": "導入メッセージ（first_mes）"
+  },
+  "lblMesExample": {
+    "message": "会話例（mes_example）"
+  },
+  "lblSystemPrompt": {
+    "message": "システムプロンプト"
+  },
+  "lblPostHistory": {
+    "message": "履歴後指示"
+  },
+  "lblCreatorNotes": {
+    "message": "作成者メモ"
+  },
+  "lblAltGreetings": {
+    "message": "別パターン導入（--- 区切り）"
+  },
+  "lblLorebookMeta": {
+    "message": "ワールドブック / ロアブック設定"
+  },
+  "lblBookName": {
+    "message": "ブック名"
+  },
+  "lblScanDepth": {
+    "message": "スキャン深度"
+  },
+  "lblBookBudget": {
+    "message": "トークン上限"
+  },
+  "btnAddEntry": {
+    "message": "+ 項目を追加"
+  },
+  "btnDelete": {
+    "message": "削除"
+  },
+  "lblEntryTitle": {
+    "message": "項目名"
+  },
+  "lblEntryKeys": {
+    "message": "トリガー語（カンマ区切り）"
+  },
+  "lblEntryContent": {
+    "message": "設定テキスト"
+  },
+  "lblEntryOrder": {
+    "message": "順序"
+  },
+  "lblEntryPosition": {
+    "message": "挿入位置"
+  },
+  "lblEntryEnabled": {
+    "message": "有効"
+  },
+  "lblEntryConstant": {
+    "message": "常時有効"
+  },
+  "lblEntryRegex": {
+    "message": "正規表現"
+  },
+  "emptyLore": {
+    "message": "ロアブック項目がありません。世界観や地名をキーワード連動で登録すると会話記憶を長く保てます。"
+  },
+  "tokWindowsTitle": {
+    "message": "コンテキスト占有率（8K / 16K / 24K / 32K）"
+  },
+  "tokFieldBreakdown": {
+    "message": "フィールド別トークン内訳"
+  },
+  "tokScratchTitle": {
+    "message": "6言語スクリプト別トークン見積もり（EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt）"
+  },
+  "tokScratchPlaceholder": {
+    "message": "多言語の設定文やセリフを入力して BPE トークン数とコンテキスト占有率を確認..."
+  },
+  "tokAlways": {
+    "message": "常駐"
+  },
+  "tokDynamic": {
+    "message": "動的"
+  },
+  "tokRemaining": {
+    "message": "残り枠"
+  },
+  "tokEstTurns": {
+    "message": "推定ターン"
+  },
+  "sandboxTitle": {
+    "message": "サンドボックス HTML & Regex ステータスバー検証"
+  },
+  "sandboxSubtitle": {
+    "message": "<script>・on* イベント・javascript: を完全除去し、隔離 iframe で安全にプレビューします。"
+  },
+  "lblFindRegex": {
+    "message": "検索正規表現（Find Regex）"
+  },
+  "lblFlags": {
+    "message": "フラグ"
+  },
+  "lblReplaceHtml": {
+    "message": "置換 HTML テンプレート"
+  },
+  "lblSampleInput": {
+    "message": "サンプル本文"
+  },
+  "lblLivePreview": {
+    "message": "隔離サンドボックス表示"
+  },
+  "lblSanitizedCode": {
+    "message": "無害化済み HTML"
+  },
+  "btnCopyHtml": {
+    "message": "安全なHTMLをコピー"
+  },
+  "btnCopyRule": {
+    "message": "Regex JSONをコピー"
+  },
+  "btnTestXss": {
+    "message": "XSS防御テスト"
+  },
+  "xssClean": {
+    "message": "危険なコードなし"
+  },
+  "xssBlocked": {
+    "message": "危険な要素を除去"
+  },
+  "footerNotice": {
+    "message": "MIT オープンソース · 100% オフラインローカル処理 · サーバー送信ゼロ"
+  },
+  "toastImported": {
+    "message": "カードを読み込みました"
+  },
+  "toastExported": {
+    "message": "ファイルを書き出しました"
+  },
+  "toastCopied": {
+    "message": "クリップボードにコピーしました"
+  },
+  "toastError": {
+    "message": "読み込みに失敗しました"
+  },
+  "diagClean": {
+    "message": "スキーマ検証・プロンプト診断ともに問題ありません（警告 0 件）。"
+  },
+  "colField": {
+    "message": "フィールド"
+  },
+  "colChars": {
+    "message": "文字数"
+  },
+  "colTokens": {
+    "message": "推定トークン"
+  },
+  "colScope": {
+    "message": "適用"
+  },
+  "statusOptimal": {
+    "message": "最適"
+  },
+  "statusTight": {
+    "message": "やや圧迫"
+  },
+  "statusOverloaded": {
+    "message": "超過"
+  }
+}

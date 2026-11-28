@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Card &amp; Story Toolkit — Offline Workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="workspace-body">
+    <header class="ws-topbar">
+      <div class="ws-topbar-left">
+        <div class="brand-lockup">
+          <img src="icons/icon-48.png" alt="Character Card Toolkit" />
+          <div>
+            <div class="brand-title">Character Card &amp; Story Toolkit</div>
+            <div class="brand-sub" data-i18n="popupSubtitle">Offline V1 / V2 / V3 PNG &amp; JSON Studio</div>
+          </div>
+        </div>
+        <span class="pill pill-cyan" data-i18n="badgeOffline">100% Local · 0 Permissions</span>
+      </div>
+
+      <div class="ws-topbar-right">
+        <button id="btnImport" type="button" class="btn btn-sm" data-i18n="btnPickFile">Choose File</button>
+        <button id="btnDemo" type="button" class="btn btn-sm" data-i18n="btnLoadDemo">Load Starter Card</button>
+        <button id="btnExportV2" type="button" class="btn btn-sm" data-i18n="btnExportV2Json">Export V2 JSON</button>
+        <button id="btnExportV3" type="button" class="btn btn-sm" data-i18n="btnExportV3Json">Export V3 JSON</button>
+        <button id="btnExportPng" type="button" class="btn btn-primary btn-sm" data-i18n="btnExportPng">Export PNG (CRC-32)</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh_TW">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="th">ไทย</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+      <input id="fileInput" class="hidden-input" type="file" accept=".png,.json,image/png,application/json" />
+      <input id="coverInput" class="hidden-input" type="file" accept=".png,image/png" />
+    </header>
+
+    <main id="workspaceDropTarget" class="ws-main">
+      <aside class="ws-sidebar">
+        <section class="panel">
+          <div class="portrait-large-wrap">
+            <img id="wsPortrait" alt="Character card cover" />
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
+            <div id="wsCardName" class="summary-name">Lyra Vance</div>
+            <button id="btnSwapCover" type="button" class="btn btn-sm" data-i18n="btnSwapCover">Replace PNG Art</button>
+          </div>
+          <div class="summary-badges">
+            <span id="wsSpecBadge" class="pill">chara_card_v2</span>
+            <span id="wsValidBadge" class="pill pill-ok">VALID</span>
+          </div>
+          <div id="wsTags" class="tag-row"></div>
+
+          <div class="kpi-row" style="margin-top: 12px; grid-template-columns: repeat(2, 1fr);">
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="statLintScore">Lint Score</div>
+              <div id="wsLintVal" class="kpi-val">100/100</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="statPermTokens">Permanent Tokens</div>
+              <div id="wsPermVal" class="kpi-val">378</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <div class="field-label">
+              <span data-i18n="statContext24k">24K Context Share</span>
+              <span id="ws24kLabel" class="tok-hint">1.5%</span>
+            </div>
+            <div class="bar-track">
+              <div id="ws24kBar" class="bar-fill ok" style="width: 6%"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="panel nav-tabs" aria-label="Workspace Sections">
+          <button type="button" class="nav-tab active" data-tab="editor">
+            <span data-i18n="tabEditor">Inspector &amp; Editor</span>
+            <span id="navDiagCount" class="pill pill-ok">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="lorebook">
+            <span data-i18n="tabLorebook">Lorebook</span>
+            <span id="navLoreCount" class="pill">2</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="tokens">
+            <span data-i18n="tabTokens">Token Budget</span>
+            <span id="navTokBadge" class="pill pill-cyan">24K</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="sandbox">
+            <span data-i18n="tabSandbox">Styles &amp; Regex</span>
+            <span class="pill">XSS 0</span>
+          </button>
+        </nav>
+
+        <section class="panel" style="display: flex; flex-direction: column; gap: 8px;">
+          <a
+            class="btn btn-accent"
+            href="https://rubii.ai/tools/character-card-converter?utm_source=chrome_web_store&utm_medium=extension"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="btnOpenRubiiConverter"
+          >
+            Open in Rubii AI Web Converter
+          </a>
+          <a
+            class="btn"
+            href="https://rubii.ai/?utm_source=chrome_web_store&utm_medium=extension"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="btnTryRubii"
+          >
+            Try on Rubii AI
+          </a>
+        </section>
+      </aside>
+
+      <section class="ws-content">
+        <!-- TAB 1: INSPECTOR & EDITOR -->
+        <div id="pane-editor" class="tab-pane active">
+          <div class="editor-grid">
+            <div class="panel form-stack">
+              <div class="panel-title" data-i18n="sectionCoreFields">Character Sheet Fields</div>
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="fName"><span data-i18n="lblName">Character Name</span></label>
+                  <input id="fName" class="input" type="text" />
+                </div>
+                <div>
+                  <label class="field-label" for="fCreator"><span data-i18n="lblCreator">Creator</span></label>
+                  <input id="fCreator" class="input" type="text" />
+                </div>
+                <div>
+                  <label class="field-label" for="fVersion"><span data-i18n="lblVersion">Card Version</span></label>
+                  <input id="fVersion" class="input" type="text" />
+                </div>
+                <div>
+                  <label class="field-label" for="fTags"><span data-i18n="lblTags">Tags (comma-separated)</span></label>
+                  <input id="fTags" class="input" type="text" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="fDescription">
+                  <span data-i18n="lblDescription">Description (Permanent)</span>
+                  <span id="tokDescription" class="tok-hint">0 tok</span>
+                </label>
+                <textarea id="fDescription" class="textarea" rows="5"></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="fPersonality">
+                    <span data-i18n="lblPersonality">Personality (Permanent)</span>
+                    <span id="tokPersonality" class="tok-hint">0 tok</span>
+                  </label>
+                  <textarea id="fPersonality" class="textarea" rows="3"></textarea>
+                </div>
+                <div>
+                  <label class="field-label" for="fScenario">
+                    <span data-i18n="lblScenario">Scenario (Permanent)</span>
+                    <span id="tokScenario" class="tok-hint">0 tok</span>
+                  </label>
+                  <textarea id="fScenario" class="textarea" rows="3"></textarea>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="fFirstMes">
+                  <span data-i18n="lblFirstMes">Opening Scene (first_mes)</span>
+                  <span id="tokFirstMes" class="tok-hint">0 tok</span>
+                </label>
+                <textarea id="fFirstMes" class="textarea" rows="4"></textarea>
+              </div>
+
+              <div>
+                <label class="field-label" for="fMesExample">
+                  <span data-i18n="lblMesExample">Example Dialogue (mes_example)</span>
+                  <span id="tokMesExample" class="tok-hint">0 tok</span>
+                </label>
+                <textarea id="fMesExample" class="textarea mono" rows="4"></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="fSystemPrompt"><span data-i18n="lblSystemPrompt">System Prompt</span></label>
+                  <textarea id="fSystemPrompt" class="textarea" rows="2"></textarea>
+                </div>
+                <div>
+                  <label class="field-label" for="fPostHistory"><span data-i18n="lblPostHistory">Post-History Instructions</span></label>
+                  <textarea id="fPostHistory" class="textarea" rows="2"></textarea>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="fCreatorNotes"><span data-i18n="lblCreatorNotes">Creator Notes</span></label>
+                  <textarea id="fCreatorNotes" class="textarea" rows="2"></textarea>
+                </div>
+                <div>
+                  <label class="field-label" for="fAltGreetings"><span data-i18n="lblAltGreetings">Alternate Greetings (separate with ---)</span></label>
+                  <textarea id="fAltGreetings" class="textarea" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">
+                <span data-i18n="sectionDiagnostics">Live Schema &amp; Prompt Diagnostics</span>
+                <span id="diagSummaryPill" class="pill pill-ok">100/100</span>
+              </div>
+              <div id="diagList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LOREBOOK MANAGER -->
+        <div id="pane-lorebook" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title">
+              <span data-i18n="lblLorebookMeta">Worldbook / Lorebook Settings</span>
+              <button id="btnAddLore" type="button" class="btn btn-primary btn-sm" data-i18n="btnAddEntry">
+                + Add Lore Entry
+              </button>
+            </div>
+            <div class="form-grid-2" style="grid-template-columns: 2fr 1fr 1fr;">
+              <div>
+                <label class="field-label" for="lbName"><span data-i18n="lblBookName">Book Name</span></label>
+                <input id="lbName" class="input" type="text" />
+              </div>
+              <div>
+                <label class="field-label" for="lbScanDepth"><span data-i18n="lblScanDepth">Scan Depth</span></label>
+                <input id="lbScanDepth" class="input" type="number" min="0" max="100" />
+              </div>
+              <div>
+                <label class="field-label" for="lbBudget"><span data-i18n="lblBookBudget">Token Budget</span></label>
+                <input id="lbBudget" class="input" type="number" min="0" max="32768" />
+              </div>
+            </div>
+          </div>
+          <div id="loreEntriesList" class="form-stack"></div>
+        </div>
+
+        <!-- TAB 3: TOKEN BUDGET ANALYZER -->
+        <div id="pane-tokens" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title" data-i18n="tokWindowsTitle">Context Window Fit (8K / 16K / 24K / 32K)</div>
+            <div id="windowCardsGrid" class="window-grid"></div>
+          </div>
+
+          <div class="tokens-split">
+            <div class="panel">
+              <div class="panel-title" data-i18n="tokFieldBreakdown">Per-Field Token Allocation</div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colField">Field</th>
+                    <th data-i18n="colChars">Chars</th>
+                    <th data-i18n="colTokens">Est. Tokens</th>
+                    <th data-i18n="colScope">Scope</th>
+                  </tr>
+                </thead>
+                <tbody id="fieldTokenRows"></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">
+                <span data-i18n="tokScratchTitle">Multi-Script Token Estimator (EN / 繁中 / 日本語 / 한국어 / ไทย / Tiếng Việt)</span>
+                <span id="scratchTotalBadge" class="pill pill-cyan">0 tok</span>
+              </div>
+              <div class="script-pills" id="scriptSamplePills"></div>
+              <textarea id="scratchInput" class="textarea" rows="4"></textarea>
+              <div id="scriptMetricsGrid" class="script-metrics-grid"></div>
+              <div id="scratchWindowsGrid" class="window-grid" style="margin-top: 9px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: STYLES & REGEX SANDBOX -->
+        <div id="pane-sandbox" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title">
+              <span data-i18n="sandboxTitle">Sandbox-Safe HTML &amp; Regex Status Bar Debugger</span>
+              <span id="xssAuditPill" class="pill pill-ok">Zero threats detected</span>
+            </div>
+            <p class="brand-sub" style="margin-bottom: 10px;" data-i18n="sandboxSubtitle">
+              Strictly strips &lt;script&gt;, inline on* handlers, and javascript: URIs before isolated iframe preview.
+            </p>
+            <div class="preset-row" id="sandboxPresets"></div>
+          </div>
+
+          <div class="sandbox-grid">
+            <div class="panel form-stack">
+              <div class="form-grid-2" style="grid-template-columns: 3.5fr 1fr;">
+                <div>
+                  <label class="field-label" for="rxPattern"><span data-i18n="lblFindRegex">Find Regex Pattern</span></label>
+                  <input id="rxPattern" class="input mono" type="text" />
+                </div>
+                <div>
+                  <label class="field-label" for="rxFlags"><span data-i18n="lblFlags">Flags</span></label>
+                  <input id="rxFlags" class="input mono" type="text" value="g" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="rxReplace"><span data-i18n="lblReplaceHtml">Replacement HTML Template</span></label>
+                <textarea id="rxReplace" class="textarea mono" rows="5"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="rxSample"><span data-i18n="lblSampleInput">Sample Narrative Text</span></label>
+                <textarea id="rxSample" class="textarea" rows="4"></textarea>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btnCopyHtml" type="button" class="btn btn-primary btn-sm" data-i18n="btnCopyHtml">Copy Safe HTML</button>
+                <button id="btnCopyRule" type="button" class="btn btn-sm" data-i18n="btnCopyRule">Copy Regex JSON</button>
+                <button id="btnTestXss" type="button" class="btn btn-accent btn-sm" data-i18n="btnTestXss">Test XSS Shield</button>
+              </div>
+            </div>
+
+            <div class="panel form-stack">
+              <div class="panel-title">
+                <span data-i18n="lblLivePreview">Isolated Sandbox Preview</span>
+                <span id="rxMatchBadge" class="pill pill-cyan">1 match</span>
+              </div>
+              <iframe id="sandboxFrame" class="sandbox-iframe" sandbox="" title="Isolated style preview"></iframe>
+              <div>
+                <div class="field-label"><span data-i18n="lblSanitizedCode">Sanitized HTML Output</span></div>
+                <pre id="sanitizedOut" class="code-preview"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ws-footer">
+      <div data-i18n="footerNotice">MIT Open Source · 100% Local Offline Processing · Zero Servers · Zero Tracking</div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="https://github.com/YoMio-Tech-Inc/character-card-toolkit" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+        <a href="https://rubii.ai/tools/character-card-converter?utm_source=chrome_web_store&utm_medium=extension" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenRubiiConverter">Open in Rubii AI Web Converter</a>
+        <a href="https://rubii.ai/?utm_source=chrome_web_store&utm_medium=extension" target="_blank" rel="noopener noreferrer" data-i18n="btnTryRubii">Try on Rubii AI</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/extension/src/workspace.js"></script>
+  </body>
+</html>
