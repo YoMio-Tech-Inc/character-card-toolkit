@@ -160,6 +160,16 @@ npm test
 
 ---
 
+---
+
+## Related MCP Server
+
+Want to validate Character Card V1/V2/V3 JSON, project 24K multi-turn context budgets, generate sandbox-safe Styles & Regex status bars, and craft interactive fiction worlds directly inside Claude, Cursor, VS Code, or ChatGPT? Connect to our official MIT-licensed MCP server:
+
+- **GitHub**: [`YoMio-Tech-Inc/rubii-roleplay-mcp`](https://github.com/YoMio-Tech-Inc/rubii-roleplay-mcp)
+- **Official MCP Registry**: [`ai.rubii/rubii-roleplay-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/ai.rubii%2Frubii-roleplay-mcp/versions/latest)
+- **Hosted Remote Streamable HTTP (no auth)**: `https://mcp.rubii.ai/mcp`
+
 ## License & Maintainers
 
 Released under the [MIT License](LICENSE).
