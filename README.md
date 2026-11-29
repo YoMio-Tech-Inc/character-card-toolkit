@@ -211,7 +211,7 @@ npm test
 
 ## Related MCP Server
 
-Want to validate Character Card V1/V2/V3 JSON, project 24K multi-turn context budgets, generate sandbox-safe Styles & Regex status bars, and craft interactive fiction worlds directly inside Claude, Cursor, VS Code, or ChatGPT? Connect to our official MIT-licensed MCP server:
+Want to validate Character Card V1/V2/V3 JSON, project multi-turn long-context memory budgets, generate sandbox-safe Styles & Regex status bars, and craft interactive fiction worlds directly inside Claude, Cursor, VS Code, or ChatGPT? Connect to our official MIT-licensed MCP server:
 
 - **GitHub**: [`YoMio-Tech-Inc/rubii-roleplay-mcp`](https://github.com/YoMio-Tech-Inc/rubii-roleplay-mcp)
 - **npm Package (Stdio MCP)**: [`rubii-roleplay-mcp`](https://www.npmjs.com/package/rubii-roleplay-mcp) (`npx -y rubii-roleplay-mcp`)
