@@ -1,19 +1,25 @@
 # character-card-toolkit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/character-card-toolkit.svg)](https://www.npmjs.com/package/character-card-toolkit)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20Extension-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/character-card-story-tool/fgbjopkakhlhobkbaphpdepmkpndlngd)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 [![Spec: V1 / V2 / V3](https://img.shields.io/badge/spec-CharaCard%20V1%20%7C%20V2%20%7C%20V3-purple.svg)](#character-card-v2--v3-specification-cheat-sheet)
 
-A **zero-dependency** TypeScript library, CLI, and **100% offline Manifest V3 Chrome Extension** for inspecting, validating, linting, converting, and token-budgeting **Character Card V1, V2 (`chara_card_v2`), and V3 (`chara_card_v3`)** JSON and PNG files.
+A **zero-dependency** TypeScript library, CLI (`npx character-card-toolkit`), and **100% offline Manifest V3 Browser Extension** for inspecting, validating, linting, converting, and token-budgeting **Character Card V1, V2 (`chara_card_v2`), and V3 (`chara_card_v3`)** JSON and PNG files.
+
+- **Chrome Web Store**: [Install Character Card & Story Toolkit](https://chromewebstore.google.com/detail/character-card-story-tool/fgbjopkakhlhobkbaphpdepmkpndlngd)
+- **npm Package**: [`character-card-toolkit`](https://www.npmjs.com/package/character-card-toolkit)
+- **Online Web Converter**: [rubii.ai/tools/character-card-converter](https://rubii.ai/tools/character-card-converter)
 
 Works out of the box with cards created for [Rubii AI](https://rubii.ai), SillyTavern, and any platform supporting the open Character Card V2 / V3 community standards.
 
 ---
 
-## Chrome Extension (100% Offline · Manifest V3 · Zero Permissions)
+## Browser Extension (100% Offline · Manifest V3 · Zero Permissions)
 
-The [`extension/`](extension/) directory packages the core browser-native TypeScript engine into a self-contained **Manifest V3 Chrome Extension** (`Character Card & Story Toolkit — V2/V3 PNG & Lorebook Manager`):
+Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/character-card-story-tool/fgbjopkakhlhobkbaphpdepmkpndlngd)**, or build locally from [`extension/`](extension/) for Chrome, Firefox, or Edge. The extension packages the core browser-native TypeScript engine into a self-contained **Manifest V3 extension** (`Character Card & Story Toolkit`):
 
 - **Zero Permissions & Zero Servers**: Declares `permissions: []` with no `host_permissions`, no `tabs`, no `cookies`, no analytics, and no remote API calls. Every PNG/JSON card stays strictly inside your local browser.
 - **Drag-and-Drop Inspector & Editor**: Open local V1 / V2 / V3 PNG (`chara` / `ccv3`) or JSON cards, edit character sheets & Lorebook entries, view live schema + prompt diagnostics, and export clean V2/V3 JSON or repack PNG files with verified IEEE 802.3 CRC-32 `tEXt` chunks.
@@ -30,10 +36,19 @@ npm run build:extension
 
 Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `extension/dist/`.
 
-To create a clean Chrome Web Store upload ZIP:
+To create clean store upload archives (Chrome Web Store, Firefox Add-ons / AMO, or Microsoft Edge Add-ons):
 
 ```bash
-node extension/scripts/build-extension.mjs --zip ./character-card-toolkit-cws-v1.0.0.zip
+# Chrome Web Store
+node extension/scripts/build-extension.mjs --target chrome --zip ./character-card-toolkit-cws-v1.0.0.zip
+
+# Firefox Add-ons (AMO) — includes browser_specific_settings.gecko + reproducible source archive
+node extension/scripts/build-extension.mjs --target firefox \
+  --zip ./character-card-toolkit-firefox-v1.0.0.zip \
+  --source-zip ./character-card-toolkit-firefox-source-v1.0.0.zip
+
+# Microsoft Edge Add-ons
+node extension/scripts/build-extension.mjs --target edge --zip ./character-card-toolkit-edge-v1.0.0.zip
 ```
 
 ---
@@ -51,9 +66,14 @@ node extension/scripts/build-extension.mjs --zip ./character-card-toolkit-cws-v1
 
 ## Quickstart (CLI)
 
-Run directly with `npx` (Node.js >= 20) or install globally:
+Run directly with `npx` (Node.js >= 20, zero install required) or install globally from [npm](https://www.npmjs.com/package/character-card-toolkit):
 
 ```bash
+# Run immediately via npx
+npx character-card-toolkit template --spec v2 --preset archivist --out lyra.json
+npx character-card-toolkit inspect lyra.json
+
+# Or install globally (`character-card-toolkit`, `character-card`, `cct`)
 npm install -g character-card-toolkit
 ```
 
@@ -194,6 +214,7 @@ npm test
 Want to validate Character Card V1/V2/V3 JSON, project 24K multi-turn context budgets, generate sandbox-safe Styles & Regex status bars, and craft interactive fiction worlds directly inside Claude, Cursor, VS Code, or ChatGPT? Connect to our official MIT-licensed MCP server:
 
 - **GitHub**: [`YoMio-Tech-Inc/rubii-roleplay-mcp`](https://github.com/YoMio-Tech-Inc/rubii-roleplay-mcp)
+- **npm Package (Stdio MCP)**: [`rubii-roleplay-mcp`](https://www.npmjs.com/package/rubii-roleplay-mcp) (`npx -y rubii-roleplay-mcp`)
 - **Official MCP Registry**: [`ai.rubii/rubii-roleplay-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/ai.rubii%2Frubii-roleplay-mcp/versions/latest)
 - **Hosted Remote Streamable HTTP (no auth)**: `https://mcp.rubii.ai/mcp`
 
